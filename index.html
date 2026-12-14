@@ -45,10 +45,10 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .rise:nth-child(2) { animation-delay: .08s; } .d2 { animation-delay: .16s !important; } .d3 { animation-delay: .24s !important; }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
-.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
 .stat { padding: 22px 24px 20px; position: relative; overflow: hidden; }
 .stat h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--soft); letter-spacing: 0; }
-.big { font-size: clamp(64px, 12vw, 96px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+.big { font-size: clamp(52px, 13vw, 96px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
 .plat { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--line);
         font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; }
@@ -84,6 +84,13 @@ header { display: flex; align-items: center; justify-content: space-between; gap
        backdrop-filter: blur(12px); color: var(--ink); font: 14px/1.4 var(--font); opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; z-index: 9; white-space: nowrap; }
 .tip.on { opacity: 1; transform: none; }
 .tip .t { color: var(--mute); font-size: 13px; }
+@media (max-width: 560px) {
+  .stat { padding: 16px 16px 14px; }
+  .big { margin: 6px 0 12px; }
+  .plat { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .chip { font-size: 14px; padding: 4px 10px 4px 8px; }
+  .panel { padding: 16px 14px 10px; }
+}
 @media (prefers-reduced-motion: reduce) { .wall, .rise, .draw, .fade, .live i { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; } }
 </style>
 </head>
@@ -155,7 +162,7 @@ function draw() {
   const pts = hist.map(h => ({ t: +new Date(h.t), w: h.real[kind + "_windows"], l: h.real[kind + "_linux"] }));
   const now = Date.now();
   if (!pts.length) { el.innerHTML = ""; return; }
-  const W = 900, H = 250, L = 30, R = 10, T = 14, B = 28;
+  const W = Math.max(300, Math.round(el.clientWidth || 900)), H = W < 600 ? 190 : 250, L = 30, R = 10, T = 14, B = 28;
   const t0 = Math.min(pts[0].t, now - 3 * 86400000), t1 = now;
   const top = Math.max(2, ...pts.map(p => Math.max(p.w, p.l))) ;
   const nice = top <= 5 ? top : Math.ceil(top / 5) * 5, step = nice <= 5 ? 1 : nice / 5;
@@ -164,7 +171,7 @@ function draw() {
   const area = k => line(k) + ` V${y(0)} H${x(t0)} Z`;
   let grid = "";
   for (let v = 0; v <= nice; v += step) grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.06)"/><text class="ax" x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
-  const ticks = [t0, (t0 + t1) / 2, t1].map((t, i) => `<text class="ax" x="${x(t)}" y="${H - 6}" text-anchor="${["start", "middle", "end"][i]}">${i === 2 ? "Now" : new Date(t).toLocaleDateString([], { month: "short", day: "numeric" })}</text>`).join("");
+  const ticks = (W < 600 ? [t0, t1] : [t0, (t0 + t1) / 2, t1]).map((t, i) => `<text class="ax" x="${x(t)}" y="${H - 6}" text-anchor="${(W < 600 ? ["start", "end"] : ["start", "middle", "end"])[i]}">${i === (W < 600 ? 1 : 2) ? "Now" : new Date(t).toLocaleDateString([], { month: "short", day: "numeric" })}</text>`).join("");
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${kind} over time, Windows and Linux">
     <defs>${["win", "lin"].map(c => `<linearGradient id="g-${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--${c})" stop-opacity=".28"/><stop offset="1" stop-color="var(--${c})" stop-opacity="0"/></linearGradient>`).join("")}</defs>
     ${grid}${ticks}
@@ -212,6 +219,7 @@ fetch("stats.json?" + Date.now()).then(r => r.json()).then(s => {
   $("up-plat").innerHTML = chip("windows", r.updates_windows) + chip("linux", r.updates_linux);
   $("checked").textContent = "Updated " + ago(s.checked);
   document.fonts.ready.then(placePill); placePill(); draw(); feed();
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { placePill(); draw(); }, 150); });
 }).catch(() => { $("checked").textContent = "Offline"; });
 </script>
 </body>
