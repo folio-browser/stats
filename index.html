@@ -203,7 +203,7 @@ function feed() {
   items.sort((a, b) => new Date(b.t) - new Date(a.t));
   $("feed").innerHTML = items.slice(0, 12).map(it => {
     const [ic, label] = names[it.k], os = it.k.endsWith("windows") ? "windows" : "linux";
-    return `<li><span class="ico">${ICON[ic]}</span><span>${it.n > 1 ? it.n + "× " : ""}${label}${it.first ? " <span style='color:var(--mute)'>· before tracking</span>" : ""}</span><span class="when">${ago(it.t)}</span></li>`;
+    return `<li><span class="ico">${ICON[ic]}</span><span>${it.n > 1 ? it.n + "× " : ""}${label}</span><span class="when">${it.first ? "earlier" : ago(it.t)}</span></li>`;
   }).join("");
 }
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
