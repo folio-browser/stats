@@ -2,116 +2,217 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Folio downloads</title>
-<link rel="icon" href="https://folio-browser.github.io/favicon.ico">
+<meta name="theme-color" content="#16171f">
+<title>Folio stats</title>
+<link rel="icon" href="https://folio-browser.github.io/assets/folio-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..800&display=swap" rel="stylesheet">
 <style>
+/* Folio's own look (folio-browser.github.io): deep paper, frosted glass over a painting, Atkinson Hyperlegible Next. */
 :root {
-  --bg: #fbfaf8; --card: #ffffff; --ink: #18171c; --ink-2: #55525e; --ink-3: #8a8794; --line: #e7e4ec;
-  --win: #2a78d6; --lin: #eb6834; --grid: #eeebf1;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #141318; --card: #1c1b21; --ink: #f2f0f6; --ink-2: #b7b3c2; --ink-3: #7f7b8b; --line: #2c2a33;
-          --win: #3987e5; --lin: #d95926; --grid: #24222b; }
+  --paper: #16171f; --glass: rgba(22, 23, 31, .62); --glass-2: rgba(35, 36, 44, .55); --line: rgba(255, 255, 255, .08);
+  --ink: #f2f0f6; --soft: #b9b5c2; --mute: #8d8999; --accent: #8fb4e8;
+  --win: #3987e5; --lin: #d95926;
+  --r: 22px; --ease: cubic-bezier(.2, .7, .2, 1);
+  --font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
-h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
-.checked { color: var(--ink-3); font-size: 13px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
-.tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
-.tile .label { color: var(--ink-2); font-size: 13px; font-weight: 600; }
-.tile .num { font-size: 48px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
-.split { display: flex; gap: 16px; color: var(--ink-2); font-size: 14px; font-variant-numeric: tabular-nums; }
-.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
-.note { color: var(--ink-3); font-size: 12.5px; margin: 0 2px 22px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 10px; margin-bottom: 12px; }
-.card h2 { font-size: 14px; margin: 0 0 2px; }
-.legend { display: flex; gap: 14px; color: var(--ink-2); font-size: 12.5px; margin-bottom: 6px; }
-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.axis text { fill: var(--ink-3); font-size: 11px; }
-.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 6px 9px;
-       font-size: 12.5px; line-height: 1.35; opacity: 0; transition: opacity .12s; z-index: 5; white-space: nowrap; }
-details { margin-top: 18px; color: var(--ink-2); }
-summary { cursor: pointer; font-size: 13px; }
-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
-th, td { text-align: right; padding: 5px 6px; border-bottom: 1px solid var(--line); }
-th:first-child, td:first-child { text-align: left; }
-.empty { color: var(--ink-3); font-size: 13px; padding: 26px 0 30px; text-align: center; }
+html { background: var(--paper); }
+body { margin: 0; min-height: 100svh; color: var(--ink); font: 400 17px/1.45 var(--font); -webkit-font-smoothing: antialiased; }
+.wall { position: fixed; inset: -40px; z-index: -1; background: #16171f url("https://folio-browser.github.io/assets/la-nuit-etoilee.jpg") center / cover;
+        filter: saturate(1.15); transform: scale(1.04); animation: drift 60s var(--ease) infinite alternate; }
+.wall::after { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(120% 80% at 50% 0%, rgba(22, 23, 31, .35), rgba(22, 23, 31, .82) 70%), rgba(22, 23, 31, .25); }
+@keyframes drift { to { transform: scale(1.1) translate(-1.2%, -1%); } }
+main { max-width: 980px; margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 16px 56px; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 4px 26px; }
+.wordmark { display: inline-flex; align-items: baseline; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
+.wordmark img { height: .74em; width: auto; transform: translateY(.02em); margin-right: .02em; }
+.wordmark small { font-size: .62em; font-weight: 500; color: var(--soft); letter-spacing: -0.01em; margin-left: .45em; }
+.live { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line);
+        backdrop-filter: blur(18px) saturate(1.3); color: var(--soft); font-size: 14px; white-space: nowrap; }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: #5fd38d; box-shadow: 0 0 0 0 rgba(95, 211, 141, .6); animation: pulse 2.4s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(95, 211, 141, 0); } 100% { box-shadow: 0 0 0 0 rgba(95, 211, 141, 0); } }
+
+.glass { background: var(--glass); border: 1px solid var(--line); border-radius: var(--r); backdrop-filter: blur(26px) saturate(1.35);
+         -webkit-backdrop-filter: blur(26px) saturate(1.35); box-shadow: 0 20px 60px rgba(0, 0, 0, .28); }
+.rise { opacity: 0; transform: translateY(18px); animation: rise .9s var(--ease) forwards; }
+.rise:nth-child(2) { animation-delay: .08s; } .d2 { animation-delay: .16s !important; } .d3 { animation-delay: .24s !important; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.stat { padding: 22px 24px 20px; position: relative; overflow: hidden; }
+.stat h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--soft); letter-spacing: 0; }
+.big { font-size: clamp(64px, 12vw, 96px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+.plat { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--line);
+        font-size: 15px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.chip b { color: var(--ink); font-weight: 700; }
+.chip svg { width: 15px; height: 15px; }
+.glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 90% at 100% 0%, var(--c), transparent 70%); opacity: .22; }
+
+.panel { padding: 20px 20px 14px; margin-bottom: 12px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.panel h3 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--glass-2); border: 1px solid var(--line); position: relative; }
+.seg button { position: relative; z-index: 1; border: 0; background: none; color: var(--soft); font: 600 14px var(--font); padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: color .3s var(--ease); }
+.seg button[aria-pressed="true"] { color: #121115; }
+.seg .pill { position: absolute; top: 3px; bottom: 3px; border-radius: 999px; background: var(--accent); transition: left .45s var(--ease), width .45s var(--ease); }
+.keys { display: flex; gap: 14px; color: var(--soft); font-size: 14px; margin: 0 2px 4px; }
+.keys span::before { content: ""; display: inline-block; width: 10px; height: 3px; border-radius: 2px; background: var(--c); margin-right: 7px; vertical-align: 4px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.chart .ax { fill: var(--mute); font: 12px var(--font); }
+.draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 1.4s var(--ease) .2s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.fade { opacity: 0; animation: fadein 1s var(--ease) .6s forwards; } @keyframes fadein { to { opacity: 1; } }
+.quiet { display: grid; place-items: center; height: 220px; }
+.quiet svg { width: 120px; opacity: .5; }
+
+.feed { list-style: none; margin: 0; padding: 0; }
+.feed li { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-top: 1px solid var(--line); font-size: 16px; }
+.feed li:first-child { border-top: 0; }
+.feed .ico { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--glass-2); border: 1px solid var(--line); flex: none; }
+.feed .ico svg { width: 17px; height: 17px; }
+.feed .when { margin-left: auto; color: var(--mute); font-size: 14px; white-space: nowrap; }
+
+.tip { position: fixed; pointer-events: none; padding: 9px 12px; border-radius: 12px; background: rgba(18, 18, 24, .92); border: 1px solid var(--line);
+       backdrop-filter: blur(12px); color: var(--ink); font: 14px/1.4 var(--font); opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; z-index: 9; white-space: nowrap; }
+.tip.on { opacity: 1; transform: none; }
+.tip .t { color: var(--mute); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .wall, .rise, .draw, .fade, .live i { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; } }
 </style>
 </head>
 <body>
+<div class="wall" aria-hidden="true"></div>
 <main>
-  <header><h1>Folio downloads</h1><span class="checked" id="checked"></span></header>
-  <div class="tiles">
-    <div class="tile"><div class="label">Real downloads</div><div class="num" id="dl">–</div>
-      <div class="split"><span><span class="dot" style="background:var(--win)"></span>Windows <b id="dlw">–</b></span>
-      <span><span class="dot" style="background:var(--lin)"></span>Linux <b id="dll">–</b></span></div></div>
-    <div class="tile"><div class="label">Active installs (updated)</div><div class="num" id="up">–</div>
-      <div class="split"><span><span class="dot" style="background:var(--win)"></span>Windows <b id="upw">–</b></span>
-      <span><span class="dot" style="background:var(--lin)"></span>Linux <b id="upl">–</b></span></div></div>
-  </div>
-  <p class="note">Your own and Claude's test downloads are left out. Active installs = copies that fetched an update.</p>
-  <div class="card"><h2>Real downloads over time</h2>
-    <div class="legend"><span><span class="dot" style="background:var(--win)"></span>Windows</span><span><span class="dot" style="background:var(--lin)"></span>Linux</span></div>
-    <div id="c-dl"></div></div>
-  <div class="card"><h2>Active installs over time</h2>
-    <div class="legend"><span><span class="dot" style="background:var(--win)"></span>Windows</span><span><span class="dot" style="background:var(--lin)"></span>Linux</span></div>
-    <div id="c-up"></div></div>
-  <details><summary>Table</summary><table id="tbl"></table></details>
+  <header class="rise">
+    <a class="wordmark" href="https://folio-browser.github.io" aria-label="Folio stats"><img src="https://folio-browser.github.io/assets/folio-mark.svg" alt=""><span>olio</span><small>stats</small></a>
+    <span class="live" id="live"><i></i><span id="checked">…</span></span>
+  </header>
+
+  <section class="hero">
+    <article class="stat glass rise">
+      <div class="glow" style="--c: var(--accent)"></div>
+      <h2>Downloads</h2>
+      <div class="big" data-count="dl">0</div>
+      <div class="plat" id="dl-plat"></div>
+    </article>
+    <article class="stat glass rise">
+      <div class="glow" style="--c: #5fd38d"></div>
+      <h2>Using it</h2>
+      <div class="big" data-count="up">0</div>
+      <div class="plat" id="up-plat"></div>
+    </article>
+  </section>
+
+  <section class="panel glass rise d2">
+    <div class="panel-head">
+      <h3>Over time</h3>
+      <div class="seg" role="group" aria-label="Show">
+        <span class="pill"></span>
+        <button aria-pressed="true" data-kind="downloads">Downloads</button>
+        <button aria-pressed="false" data-kind="updates">Using it</button>
+      </div>
+    </div>
+    <div class="keys"><span style="--c: var(--win)">Windows</span><span style="--c: var(--lin)">Linux</span></div>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <section class="panel glass rise d3">
+    <div class="panel-head"><h3>Recent</h3></div>
+    <ul class="feed" id="feed"></ul>
+  </section>
 </main>
 <div class="tip" id="tip"></div>
 <script>
 const $ = id => document.getElementById(id);
-const fmtT = t => new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
-function chart(el, hist, kind) {
-  const pts = hist.map(h => ({ t: new Date(h.t), w: h.real[kind + "_windows"], l: h.real[kind + "_linux"] }));
-  if (pts.length < 2) { el.innerHTML = '<div class="empty">The line starts once the next number changes.</div>'; return; }
-  const W = 860, H = 230, L = 34, R = 12, T = 12, B = 26;
-  const t0 = +pts[0].t, t1 = Math.max(+pts[pts.length - 1].t, Date.now());
-  const max = Math.max(1, ...pts.map(p => Math.max(p.w, p.l)));
-  const step = max <= 5 ? 1 : Math.ceil(max / 5);
-  const top = Math.ceil(max / step) * step;
-  const x = t => L + (W - L - R) * ((t - t0) / Math.max(1, t1 - t0));
-  const y = v => T + (H - T - B) * (1 - v / top);
-  const path = k => { let d = ""; pts.forEach((p, i) => { const X = x(+p.t), Y = y(p[k]);
-    d += i ? ` H${X.toFixed(1)} V${Y.toFixed(1)}` : `M${X.toFixed(1)} ${Y.toFixed(1)}`; });
-    return d + ` H${x(t1).toFixed(1)}`; };
-  let grid = "", labels = "";
-  for (let v = 0; v <= top; v += step) { grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/>`;
-    labels += `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; }
-  const days = [t0, (t0 + t1) / 2, t1].map(t => `<text x="${x(t)}" y="${H - 6}" text-anchor="${t === t0 ? "start" : t === t1 ? "end" : "middle"}">${new Date(t).toLocaleDateString([], { month: "short", day: "numeric" })}</text>`).join("");
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${kind} over time">
-    <g class="axis">${grid}${labels}${days}</g>
-    <path d="${path("l")}" fill="none" stroke="var(--lin)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="${path("w")}" fill="none" stroke="var(--win)" stroke-width="2" stroke-linejoin="round"/>
-    <line id="cx-${kind}" y1="${T}" y2="${H - B}" stroke="var(--ink-3)" stroke-width="1" opacity="0"/>
-    <rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
-  const svg = el.querySelector("svg"), cx = el.querySelector(`#cx-${kind}`), tip = $("tip");
-  const move = e => {
-    const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) * W / r.width;
-    const tt = t0 + (sx - L) / (W - L - R) * (t1 - t0);
-    let p = pts[0]; for (const q of pts) if (+q.t <= tt) p = q;
-    cx.setAttribute("x1", sx); cx.setAttribute("x2", sx); cx.setAttribute("opacity", sx >= L && sx <= W - R ? .5 : 0);
-    tip.innerHTML = `${fmtT(p.t)}<br><span class="dot" style="background:var(--win)"></span>Windows ${p.w}<br><span class="dot" style="background:var(--lin)"></span>Linux ${p.l}`;
-    tip.style.left = Math.min(innerWidth - 150, e.clientX + 12) + "px"; tip.style.top = (e.clientY - 60) + "px"; tip.style.opacity = 1;
-  };
-  svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
-  svg.addEventListener("pointerleave", () => { tip.style.opacity = 0; cx.setAttribute("opacity", 0); });
+const ICON = {
+  windows: '<svg viewBox="0 0 16 16" fill="var(--win)"><path d="M0 2.3 6.5 1.4v6.2H0zM7.3 1.3 16 0v7.6H7.3zM0 8.4h6.5v6.2L0 13.7zM7.3 8.4H16V16l-8.7-1.2z"/></svg>',
+  linux: '<svg viewBox="0 0 16 16" fill="none" stroke="var(--lin)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="11" rx="2.5"/><path d="M4.5 6.5 6.5 8.5 4.5 10.5M8.5 10.5h3"/></svg>',
+  down: '<svg viewBox="0 0 16 16" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M3 13.5h10"/></svg>',
+  using: '<svg viewBox="0 0 16 16" fill="none" stroke="#5fd38d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg>',
+};
+const ago = t => { const s = (Date.now() - new Date(t)) / 1000;
+  if (s < 90) return "just now"; if (s < 3600) return Math.round(s / 60) + " min ago"; if (s < 86400) return Math.round(s / 3600) + " h ago";
+  const d = Math.round(s / 86400); return d === 1 ? "yesterday" : d + " days ago"; };
+const when = t => new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+function countUp(el, to) {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now(), dur = 1100;
+  const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(to * (reduce ? 1 : e)); if (k < 1 && !reduce) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
 }
+const chip = (os, n) => `<span class="chip">${ICON[os]}${os === "windows" ? "Windows" : "Linux"} <b>${n}</b></span>`;
+
+let S = null, kind = "downloads";
+function draw() {
+  const el = $("chart"), hist = S.history;
+  const pts = hist.map(h => ({ t: +new Date(h.t), w: h.real[kind + "_windows"], l: h.real[kind + "_linux"] }));
+  const now = Date.now();
+  if (!pts.length) { el.innerHTML = ""; return; }
+  const W = 900, H = 250, L = 30, R = 10, T = 14, B = 28;
+  const t0 = Math.min(pts[0].t, now - 3 * 86400000), t1 = now;
+  const top = Math.max(2, ...pts.map(p => Math.max(p.w, p.l))) ;
+  const nice = top <= 5 ? top : Math.ceil(top / 5) * 5, step = nice <= 5 ? 1 : nice / 5;
+  const x = t => L + (W - L - R) * (t - t0) / (t1 - t0), y = v => T + (H - T - B) * (1 - v / nice);
+  const line = k => { let d = `M${x(t0).toFixed(1)} ${y(pts[0][k]).toFixed(1)}`; for (const p of pts) d += ` H${x(p.t).toFixed(1)} V${y(p[k]).toFixed(1)}`; return d + ` H${x(t1).toFixed(1)}`; };
+  const area = k => line(k) + ` V${y(0)} H${x(t0)} Z`;
+  let grid = "";
+  for (let v = 0; v <= nice; v += step) grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.06)"/><text class="ax" x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  const ticks = [t0, (t0 + t1) / 2, t1].map((t, i) => `<text class="ax" x="${x(t)}" y="${H - 6}" text-anchor="${["start", "middle", "end"][i]}">${i === 2 ? "Now" : new Date(t).toLocaleDateString([], { month: "short", day: "numeric" })}</text>`).join("");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${kind} over time, Windows and Linux">
+    <defs>${["win", "lin"].map(c => `<linearGradient id="g-${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--${c})" stop-opacity=".28"/><stop offset="1" stop-color="var(--${c})" stop-opacity="0"/></linearGradient>`).join("")}</defs>
+    ${grid}${ticks}
+    <path class="fade" d="${area("l")}" fill="url(#g-lin)"/><path class="fade" d="${area("w")}" fill="url(#g-win)"/>
+    <path class="draw" d="${line("l")}" fill="none" stroke="var(--lin)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path class="draw" d="${line("w")}" fill="none" stroke="var(--win)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <line id="cx" y1="${T}" y2="${H - B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4" opacity="0"/>
+    <circle id="dw" r="5" fill="var(--win)" stroke="#16171f" stroke-width="2" opacity="0"/><circle id="dlx" r="5" fill="var(--lin)" stroke="#16171f" stroke-width="2" opacity="0"/>
+    <rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/></svg>`;
+  el.querySelectorAll(".draw").forEach(p => p.style.setProperty("--len", Math.ceil(p.getTotalLength())));
+  const svg = el.querySelector("svg"), tip = $("tip"), cx = el.querySelector("#cx"), dw = el.querySelector("#dw"), dl = el.querySelector("#dlx");
+  const show = e => {
+    const r = svg.getBoundingClientRect(), sx = Math.max(L, Math.min(W - R, (e.clientX - r.left) * W / r.width));
+    const tt = t0 + (sx - L) / (W - L - R) * (t1 - t0); let p = null; for (const q of pts) if (q.t <= tt) p = q;
+    const v = p || { w: pts[0].w, l: pts[0].l, t: t0 };
+    cx.setAttribute("x1", sx); cx.setAttribute("x2", sx); cx.setAttribute("opacity", 1);
+    for (const [c, k] of [[dw, "w"], [dl, "l"]]) { c.setAttribute("cx", sx); c.setAttribute("cy", y(v[k])); c.setAttribute("opacity", 1); }
+    tip.innerHTML = `<div class="t">${p ? when(p.t) : "Before tracking"}</div>${ICON.windows.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px;margin-right:6px"')}Windows <b>${v.w}</b><br>${ICON.linux.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px;margin-right:6px"')}Linux <b>${v.l}</b>`;
+    tip.style.left = Math.min(innerWidth - 170, e.clientX + 14) + "px"; tip.style.top = Math.max(8, e.clientY - 84) + "px"; tip.classList.add("on");
+  };
+  const hide = () => { tip.classList.remove("on"); [cx, dw, dl].forEach(n => n.setAttribute("opacity", 0)); };
+  svg.addEventListener("pointermove", show); svg.addEventListener("pointerdown", show); svg.addEventListener("pointerleave", hide);
+}
+function feed() {
+  const items = [], h = S.history, names = { downloads_windows: ["down", "Downloaded on Windows"], downloads_linux: ["down", "Downloaded on Linux"],
+    updates_windows: ["using", "A Windows copy updated"], updates_linux: ["using", "A Linux copy updated"] };
+  for (let i = 1; i < h.length; i++) for (const k in names) { const n = h[i].real[k] - h[i - 1].real[k]; if (n > 0) items.push({ t: h[i].t, k, n }); }
+  if (h.length) for (const k in names) if (h[0].real[k] > 0) items.push({ t: h[0].t, k, n: h[0].real[k], first: true });
+  items.sort((a, b) => new Date(b.t) - new Date(a.t));
+  $("feed").innerHTML = items.slice(0, 12).map(it => {
+    const [ic, label] = names[it.k], os = it.k.endsWith("windows") ? "windows" : "linux";
+    return `<li><span class="ico">${ICON[ic]}</span><span>${it.n > 1 ? it.n + "× " : ""}${label}${it.first ? " <span style='color:var(--mute)'>· before tracking</span>" : ""}</span><span class="when">${ago(it.t)}</span></li>`;
+  }).join("");
+}
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  kind = b.dataset.kind; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); placePill(); draw();
+}));
+function placePill() { const on = document.querySelector('.seg button[aria-pressed="true"]'), pill = document.querySelector(".seg .pill");
+  pill.style.left = on.offsetLeft + "px"; pill.style.width = on.offsetWidth + "px"; }
 fetch("stats.json?" + Date.now()).then(r => r.json()).then(s => {
-  const r = s.real;
-  $("dl").textContent = r.downloads_windows + r.downloads_linux; $("dlw").textContent = r.downloads_windows; $("dll").textContent = r.downloads_linux;
-  $("up").textContent = r.updates_windows + r.updates_linux; $("upw").textContent = r.updates_windows; $("upl").textContent = r.updates_linux;
-  $("checked").textContent = "Checked " + fmtT(s.checked);
-  chart($("c-dl"), s.history, "downloads"); chart($("c-up"), s.history, "updates");
-  $("tbl").innerHTML = "<tr><th>When</th><th>Win dl</th><th>Linux dl</th><th>Win active</th><th>Linux active</th></tr>" +
-    s.history.slice().reverse().map(h => `<tr><td>${fmtT(h.t)}</td><td>${h.real.downloads_windows}</td><td>${h.real.downloads_linux}</td><td>${h.real.updates_windows}</td><td>${h.real.updates_linux}</td></tr>`).join("");
-}).catch(() => { $("checked").textContent = "Couldn't load the numbers"; });
+  S = s; const r = s.real;
+  countUp(document.querySelector('[data-count="dl"]'), r.downloads_windows + r.downloads_linux);
+  countUp(document.querySelector('[data-count="up"]'), r.updates_windows + r.updates_linux);
+  $("dl-plat").innerHTML = chip("windows", r.downloads_windows) + chip("linux", r.downloads_linux);
+  $("up-plat").innerHTML = chip("windows", r.updates_windows) + chip("linux", r.updates_linux);
+  $("checked").textContent = "Updated " + ago(s.checked);
+  document.fonts.ready.then(placePill); placePill(); draw(); feed();
+}).catch(() => { $("checked").textContent = "Offline"; });
 </script>
 </body>
 </html>
