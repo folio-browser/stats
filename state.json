@@ -16,7 +16,7 @@
   },
   "v161.0/Folio-linux-x86_64.tar.xz": {
    "id": 876717783,
-   "count": 28,
+   "count": 30,
    "retired": 0,
    "kind": "downloads",
    "os": "linux"
@@ -284,8 +284,23 @@
     "updates_windows": 1,
     "updates_linux": 5
    }
+  },
+  {
+   "t": "2026-12-14T14:55:37Z",
+   "real": {
+    "downloads_windows": 17,
+    "downloads_linux": 27,
+    "updates_windows": 1,
+    "updates_linux": 3
+   },
+   "raw": {
+    "downloads_windows": 19,
+    "downloads_linux": 30,
+    "updates_windows": 1,
+    "updates_linux": 5
+   }
   }
  ],
  "uploads": [],
- "checked": "2026-12-14T14:54:37Z"
+ "checked": "2026-12-14T14:55:37Z"
 }
