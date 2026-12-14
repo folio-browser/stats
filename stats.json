@@ -1,15 +1,15 @@
 {
- "checked": "2026-12-14T16:24:37Z",
+ "checked": "2026-12-14T16:34:03Z",
  "real": {
   "downloads_windows": 18,
   "downloads_linux": 29,
-  "updates_windows": 1,
+  "updates_windows": 2,
   "updates_linux": 4
  },
  "raw": {
   "downloads_windows": 20,
   "downloads_linux": 32,
-  "updates_windows": 1,
+  "updates_windows": 2,
   "updates_linux": 6
  },
  "files": {
@@ -32,8 +32,8 @@
    "os": "linux"
   },
   "v161.0/Folio-Setup.exe": {
-   "id": 878068474,
-   "retired": 0,
+   "id": 880599758,
+   "retired": 20,
    "kind": "downloads",
    "os": "windows"
   }
@@ -380,7 +380,27 @@
     "updates_windows": 1,
     "updates_linux": 6
    }
+  },
+  {
+   "t": "2026-12-14T16:34:03Z",
+   "real": {
+    "downloads_windows": 18,
+    "downloads_linux": 29,
+    "updates_windows": 2,
+    "updates_linux": 4
+   },
+   "raw": {
+    "downloads_windows": 20,
+    "downloads_linux": 32,
+    "updates_windows": 2,
+    "updates_linux": 6
+   }
   }
  ],
- "uploads": []
+ "uploads": [
+  {
+   "t": "2026-12-14T16:29:30Z",
+   "file": "v161.0/Folio-Setup.exe"
+  }
+ ]
 }
