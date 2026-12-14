@@ -35,12 +35,22 @@ for rel in get(f"https://api.github.com/repos/{REPO}/releases?per_page=100"):
 tot = {f"{k}_{o}": 0 for k in ("downloads", "updates") for o in ("windows", "linux")}
 for f in state["files"].values(): tot[f"{f['kind']}_{f['os']}"] += f["retired"] + f["count"]
 real = {k: max(0, v - self_.get("self", {}).get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in tot.items()}
+# Recompute every history point from its raw counts with the CURRENT self/baseline (2026-12-14): when a test download of ours
+# is added to self.json later, old points were too high and the feed showed a fake jump. Raw is the truth; never decreasing.
+def real_of(raw):
+    return {k: max(0, v - self_.get("self", {}).get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in raw.items()}
+fixed, best = [], {}
+for h in state["history"]:
+    r = real_of(h["raw"]); r = {k: max(v, best.get(k, 0)) for k, v in r.items()}; best = r
+    if not fixed or fixed[-1]["real"] != r: fixed.append({"t": h["t"], "real": r, "raw": h["raw"]})
+state["history"] = fixed
 prev = state["history"][-1]["real"] if state["history"] else None
 now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 if prev != real: state["history"].append({"t": now, "real": real, "raw": tot})
 state["checked"] = now
 json.dump(state, open("state.json", "w"), indent=1); json.dump(self_, open("self.json", "w"), indent=1)
-json.dump({"checked": now, "real": real, "raw": tot, "self": self_.get("self", {}), "baseline": self_.get("baseline", {}),
+json.dump({"checked": now, "real": real, "raw": tot,
+           "files": {k: {"id": f["id"], "retired": f["retired"], "kind": f["kind"], "os": f["os"]} for k, f in state["files"].items()}, "self": self_.get("self", {}), "baseline": self_.get("baseline", {}),
            "history": state["history"], "uploads": state["uploads"][-30:]}, open("stats.json", "w"), indent=1)
 # Phone ping (ntfy) only when a REAL number goes up.
 topic = os.environ.get("NTFY_TOPIC")

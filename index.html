@@ -151,9 +151,10 @@ const ago = t => { const s = (Date.now() - new Date(t)) / 1000;
   const d = Math.round(s / 86400); return d === 1 ? "yesterday" : d + " days ago"; };
 const when = t => new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 function countUp(el, to) {
+  const from = +el.textContent || 0; if (from === to) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now(), dur = 1100;
   const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-    el.textContent = Math.round(to * (reduce ? 1 : e)); if (k < 1 && !reduce) requestAnimationFrame(step); };
+    el.textContent = Math.round(from + (to - from) * (reduce ? 1 : e)); if (k < 1 && !reduce) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
 const chip = (os, n) => `<span class="chip">${ICON[os]}${os === "windows" ? "Windows" : "Linux"} <b>${n}</b></span>`;
@@ -213,16 +214,26 @@ document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click"
 }));
 function placePill() { const on = document.querySelector('.seg button[aria-pressed="true"]'), pill = document.querySelector(".seg .pill");
   pill.style.left = on.offsetLeft + "px"; pill.style.width = on.offsetWidth + "px"; }
-fetch("stats.json?" + Date.now()).then(r => r.json()).then(s => {
+// Live: re-read every minute (raw.githubusercontent = the commit the 5-minute collector just pushed, fresher than Pages).
+const LIVE = "https://raw.githubusercontent.com/folio-browser/stats/main/stats.json?";
+let lastKey = "";
+function apply(s) {
   S = s; const r = s.real;
+  $("checked").textContent = "Updated " + ago(s.checked);
+  const key = JSON.stringify(r) + s.history.length; if (key === lastKey) return; lastKey = key;
   countUp(document.querySelector('[data-count="dl"]'), r.downloads_windows + r.downloads_linux);
   countUp(document.querySelector('[data-count="up"]'), r.updates_windows + r.updates_linux);
   $("dl-plat").innerHTML = chip("windows", r.downloads_windows) + chip("linux", r.downloads_linux);
   $("up-plat").innerHTML = chip("windows", r.updates_windows) + chip("linux", r.updates_linux);
-  $("checked").textContent = "Updated " + ago(s.checked);
-  document.fonts.ready.then(placePill); placePill(); draw(); feed();
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { placePill(); draw(); }, 150); });
-}).catch(() => { $("checked").textContent = "Offline"; });
+  placePill(); draw(); feed();
+}
+const load = first => fetch((first ? "stats.json?" : LIVE) + Date.now(), { cache: "no-store" }).then(r => r.json()).then(apply)
+  .catch(() => { if (first) $("checked").textContent = "Offline"; });
+load(true).then(() => { document.fonts.ready.then(placePill); load(false); });
+setInterval(() => { if (!document.hidden) load(false); }, 60000);
+addEventListener("visibilitychange", () => { if (!document.hidden) load(false); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { placePill(); draw(); }, 150); });
+setInterval(() => { if (S) $("checked").textContent = "Updated " + ago(S.checked); }, 20000);
 </script>
 </body>
 </html>
