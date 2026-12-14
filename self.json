@@ -1,8 +1,8 @@
 {
  "_doc": "self = downloads made by Sammy or Claude (tests, checks). baseline = real downloads known from before tracking. own_installs = Sammy's own Folio copies that fetch every update (added to self automatically on each new update upload).",
  "self": {
-  "downloads_windows": 2,
-  "downloads_linux": 2,
+  "downloads_windows": 3,
+  "downloads_linux": 3,
   "updates_linux": 1,
   "updates_windows": 0
  },
@@ -15,5 +15,8 @@
  "own_installs": {
   "linux": 1,
   "windows": 0
- }
+ },
+ "log": [
+  "2026-12-14 +1 windows (download-back check), +1 linux (Island proof download)"
+ ]
 }
