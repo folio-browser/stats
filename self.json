@@ -1,0 +1,19 @@
+{
+ "_doc": "self = downloads made by Sammy or Claude (tests, checks). baseline = real downloads known from before tracking. own_installs = Sammy's own Folio copies that fetch every update (added to self automatically on each new update upload).",
+ "self": {
+  "downloads_windows": 2,
+  "downloads_linux": 2,
+  "updates_linux": 1,
+  "updates_windows": 0
+ },
+ "baseline": {
+  "downloads_windows": 1,
+  "downloads_linux": 0,
+  "updates_windows": 0,
+  "updates_linux": 0
+ },
+ "own_installs": {
+  "linux": 1,
+  "windows": 0
+ }
+}

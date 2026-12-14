@@ -1,0 +1,58 @@
+"""Folio download counter. Runs hourly on GitHub Actions.
+GitHub's download_count restarts whenever a release file is replaced (every Folio update replaces them in place), so this
+keeps a running total per file: when a file's asset id changes, the old upload's last count is banked as 'retired'.
+Real = total - our own downloads (self.json) + downloads known from before tracking (baseline in self.json).
+Updates (.mar) = installed copies that are really used: every running Folio fetches each update once."""
+import json, os, time, urllib.request
+REPO = "folio-browser/desktop"
+CAT = {"Folio-Setup.exe": ("downloads", "windows"), "Folio-linux-x86_64.tar.xz": ("downloads", "linux"),
+       "Folio-161.0-windows-x86_64.complete.mar": ("updates", "windows"), "Folio-161.0-linux-x86_64.complete.mar": ("updates", "linux")}
+def cat_of(name):
+    if name in CAT: return CAT[name]
+    if name.endswith(".complete.mar"): return ("updates", "windows" if "windows" in name else "linux")
+    if name.endswith(".exe"): return ("downloads", "windows")
+    if name.endswith(".tar.xz"): return ("downloads", "linux")
+    return None
+def get(url):
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "folio-stats",
+                                               **({"Authorization": "Bearer " + os.environ["GH_TOKEN"]} if os.environ.get("GH_TOKEN") else {})})
+    return json.load(urllib.request.urlopen(req, timeout=30))
+state = json.load(open("state.json")) if os.path.exists("state.json") else {"files": {}, "history": [], "uploads": []}
+self_ = json.load(open("self.json"))
+for rel in get(f"https://api.github.com/repos/{REPO}/releases?per_page=100"):
+    for a in rel["assets"]:
+        c = cat_of(a["name"])
+        if not c: continue
+        key = rel["tag_name"] + "/" + a["name"]
+        f = state["files"].setdefault(key, {"id": a["id"], "count": 0, "retired": 0, "kind": c[0], "os": c[1]})
+        if f["id"] != a["id"]:          # the file was replaced by a new upload: bank the old upload's count
+            f["retired"] += f["count"]; f["id"] = a["id"]; f["count"] = 0
+            state["uploads"].append({"t": a["created_at"], "file": key})
+            if c[0] == "updates":          # Sammy's own copies fetch every update too
+                for k, n in self_.get("own_installs", {}).items():
+                    if k == c[1]: self_.setdefault("self", {}).setdefault(f"updates_{k}", 0); self_["self"][f"updates_{k}"] += n
+        f["count"] = a["download_count"]
+tot = {f"{k}_{o}": 0 for k in ("downloads", "updates") for o in ("windows", "linux")}
+for f in state["files"].values(): tot[f"{f['kind']}_{f['os']}"] += f["retired"] + f["count"]
+real = {k: max(0, v - self_.get("self", {}).get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in tot.items()}
+prev = state["history"][-1]["real"] if state["history"] else None
+now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+if prev != real: state["history"].append({"t": now, "real": real, "raw": tot})
+state["checked"] = now
+json.dump(state, open("state.json", "w"), indent=1); json.dump(self_, open("self.json", "w"), indent=1)
+json.dump({"checked": now, "real": real, "raw": tot, "self": self_.get("self", {}), "baseline": self_.get("baseline", {}),
+           "history": state["history"], "uploads": state["uploads"][-30:]}, open("stats.json", "w"), indent=1)
+# Phone ping (ntfy) only when a REAL number goes up.
+topic = os.environ.get("NTFY_TOPIC")
+if topic and prev:
+    up = {k: real[k] - prev.get(k, 0) for k in real if real[k] > prev.get(k, 0)}
+    if up:
+        names = {"downloads_windows": "Windows download", "downloads_linux": "Linux download",
+                 "updates_windows": "Windows install updated", "updates_linux": "Linux install updated"}
+        lines = [f"+{n} {names[k]}{'s' if n > 1 and 'download' in k else ''}" for k, n in up.items()]
+        body = "\n".join(lines) + f"\nTotal: {real['downloads_windows'] + real['downloads_linux']} downloads, " \
+               f"{real['updates_windows'] + real['updates_linux']} active installs updated"
+        req = urllib.request.Request("https://ntfy.sh/" + topic, data=body.encode(), method="POST",
+                                     headers={"Title": "Folio: someone new!", "Tags": "tada", "Click": "https://folio-browser.github.io/stats/"})
+        urllib.request.urlopen(req, timeout=20)
+print(json.dumps(real))
