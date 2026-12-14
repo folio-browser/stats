@@ -215,7 +215,7 @@ document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click"
 function placePill() { const on = document.querySelector('.seg button[aria-pressed="true"]'), pill = document.querySelector(".seg .pill");
   pill.style.left = on.offsetLeft + "px"; pill.style.width = on.offsetWidth + "px"; }
 // Live: re-read every minute (raw.githubusercontent = the commit the 5-minute collector just pushed, fresher than Pages).
-const LIVE = "https://raw.githubusercontent.com/folio-browser/stats/main/stats.json?";
+const LIVE = "https://api.github.com/repos/folio-browser/stats/contents/stats.json?ref=data&";
 let lastKey = "";
 function apply(s) {
   S = s; const r = s.real;
@@ -227,10 +227,10 @@ function apply(s) {
   $("up-plat").innerHTML = chip("windows", r.updates_windows) + chip("linux", r.updates_linux);
   placePill(); draw(); feed();
 }
-const load = first => fetch((first ? "stats.json?" : LIVE) + Date.now(), { cache: "no-store" }).then(r => r.json()).then(apply)
+const load = first => fetch((first ? "stats.json?" : LIVE) + Date.now(), { cache: "no-store", headers: first ? {} : { Accept: "application/vnd.github.raw+json" } }).then(r => r.json()).then(apply)
   .catch(() => { if (first) $("checked").textContent = "Offline"; });
 load(true).then(() => { document.fonts.ready.then(placePill); load(false); });
-setInterval(() => { if (!document.hidden) load(false); }, 60000);
+setInterval(() => { if (!document.hidden) load(false); }, 75000);
 addEventListener("visibilitychange", () => { if (!document.hidden) load(false); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { placePill(); draw(); }, 150); });
 setInterval(() => { if (S) $("checked").textContent = "Updated " + ago(S.checked); }, 20000);

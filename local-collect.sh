@@ -9,9 +9,14 @@ old=$(python3 -c "import json;s=json.load(open('stats.json'));print(json.dumps([
 python3 collect.py >/dev/null
 new=$(python3 -c "import json;s=json.load(open('stats.json'));print(json.dumps([s['raw'],s['real']]))")
 age=$(( $(date +%s) - $(date -d "$(echo "$old" | awk '{print $NF}')" +%s) ))
-if [ "${old% *}" != "$new" ] || [ $age -gt 50 ]; then
+if [ "${old% *}" != "$new" ] || [ $age -gt 900 ]; then
   git add state.json self.json stats.json
   git diff --cached --quiet || { git commit -qm "stats $(date -u +%FT%TZ) (local)"; git push -q || { git pull -q --rebase && git push -q; }; }
 else
   git checkout -q -- state.json stats.json
 fi
+
+# Every run: put stats.json on the "data" branch via the API (no Pages rebuild, no CDN cache). The page reads it there.
+sha=$(gh api "repos/folio-browser/stats/contents/stats.json?ref=data" --jq .sha 2>/dev/null || true)
+python3 -c "import json,sys;s=json.load(open('stats.json'));import datetime;s['checked']=datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ');print(json.dumps(s))" | base64 -w0 > /tmp/folio-stats-b64
+gh api -X PUT repos/folio-browser/stats/contents/stats.json -f branch=data -f message="live" -F content=@/tmp/folio-stats-b64 ${sha:+-f sha=$sha} >/dev/null
