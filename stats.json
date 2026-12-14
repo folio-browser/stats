@@ -1,16 +1,16 @@
 {
- "checked": "2026-12-14T14:38:55Z",
+ "checked": "2026-12-14T14:44:04Z",
  "real": {
   "downloads_windows": 17,
   "downloads_linux": 25,
   "updates_windows": 1,
-  "updates_linux": 0
+  "updates_linux": 2
  },
  "raw": {
   "downloads_windows": 19,
   "downloads_linux": 28,
   "updates_windows": 1,
-  "updates_linux": 2
+  "updates_linux": 4
  },
  "files": {
   "v161.0/Folio-161.0-linux-x86_64.complete.mar": {
@@ -274,6 +274,21 @@
     "downloads_linux": 28,
     "updates_windows": 1,
     "updates_linux": 2
+   }
+  },
+  {
+   "t": "2026-12-14T14:44:04Z",
+   "real": {
+    "downloads_windows": 17,
+    "downloads_linux": 25,
+    "updates_windows": 1,
+    "updates_linux": 2
+   },
+   "raw": {
+    "downloads_windows": 19,
+    "downloads_linux": 28,
+    "updates_windows": 1,
+    "updates_linux": 4
    }
   }
  ],
