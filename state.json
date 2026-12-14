@@ -8,9 +8,9 @@
    "os": "linux"
   },
   "v161.0/Folio-161.0-windows-x86_64.complete.mar": {
-   "id": 878074932,
-   "count": 2,
-   "retired": 0,
+   "id": 880616816,
+   "count": 1,
+   "retired": 2,
    "kind": "updates",
    "os": "windows"
   },
@@ -23,7 +23,7 @@
   },
   "v161.0/Folio-Setup.exe": {
    "id": 880599758,
-   "count": 0,
+   "count": 1,
    "retired": 20,
    "kind": "downloads",
    "os": "windows"
@@ -374,13 +374,32 @@
     "updates_windows": 2,
     "updates_linux": 6
    }
+  },
+  {
+   "t": "2026-12-14T16:48:17Z",
+   "real": {
+    "downloads_windows": 19,
+    "downloads_linux": 29,
+    "updates_windows": 3,
+    "updates_linux": 4
+   },
+   "raw": {
+    "downloads_windows": 21,
+    "downloads_linux": 32,
+    "updates_windows": 3,
+    "updates_linux": 6
+   }
   }
  ],
  "uploads": [
   {
    "t": "2026-12-14T16:29:30Z",
    "file": "v161.0/Folio-Setup.exe"
+  },
+  {
+   "t": "2026-12-14T16:33:29Z",
+   "file": "v161.0/Folio-161.0-windows-x86_64.complete.mar"
   }
  ],
- "checked": "2026-12-14T16:34:03Z"
+ "checked": "2026-12-14T16:48:17Z"
 }
