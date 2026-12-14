@@ -59,8 +59,23 @@
     "updates_windows": 1,
     "updates_linux": 1
    }
+  },
+  {
+   "t": "2026-12-14T08:41:32Z",
+   "real": {
+    "downloads_windows": 4,
+    "downloads_linux": 0,
+    "updates_windows": 1,
+    "updates_linux": 0
+   },
+   "raw": {
+    "downloads_windows": 6,
+    "downloads_linux": 3,
+    "updates_windows": 1,
+    "updates_linux": 1
+   }
   }
  ],
  "uploads": [],
- "checked": "2026-12-14T08:40:53Z"
+ "checked": "2026-12-14T08:41:32Z"
 }
