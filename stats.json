@@ -1,15 +1,15 @@
 {
- "checked": "2026-12-15T07:01:29Z",
+ "checked": "2026-12-15T07:03:37Z",
  "real": {
   "downloads_windows": 29,
   "downloads_linux": 41,
-  "updates_windows": 15,
+  "updates_windows": 16,
   "updates_linux": 7
  },
  "raw": {
   "downloads_windows": 31,
   "downloads_linux": 44,
-  "updates_windows": 15,
+  "updates_windows": 16,
   "updates_linux": 10
  },
  "files": {
@@ -738,6 +738,21 @@
     "downloads_windows": 31,
     "downloads_linux": 44,
     "updates_windows": 15,
+    "updates_linux": 10
+   }
+  },
+  {
+   "t": "2026-12-15T07:03:37Z",
+   "real": {
+    "downloads_windows": 29,
+    "downloads_linux": 41,
+    "updates_windows": 16,
+    "updates_linux": 7
+   },
+   "raw": {
+    "downloads_windows": 31,
+    "downloads_linux": 44,
+    "updates_windows": 16,
     "updates_linux": 10
    }
   }
