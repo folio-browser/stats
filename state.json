@@ -2,7 +2,7 @@
  "files": {
   "v161.0/Folio-161.0-linux-x86_64.complete.mar": {
    "id": 880701707,
-   "count": 3,
+   "count": 4,
    "retired": 7,
    "kind": "updates",
    "os": "linux"
@@ -824,6 +824,21 @@
     "updates_windows": 18,
     "updates_linux": 10
    }
+  },
+  {
+   "t": "2026-12-15T13:22:29Z",
+   "real": {
+    "downloads_windows": 32,
+    "downloads_linux": 42,
+    "updates_windows": 18,
+    "updates_linux": 8
+   },
+   "raw": {
+    "downloads_windows": 34,
+    "downloads_linux": 45,
+    "updates_windows": 18,
+    "updates_linux": 11
+   }
   }
  ],
  "uploads": [
@@ -844,5 +859,5 @@
    "file": "v161.0/Folio-161.0-linux-x86_64.complete.mar"
   }
  ],
- "checked": "2026-12-15T13:16:11Z"
+ "checked": "2026-12-15T13:22:29Z"
 }
