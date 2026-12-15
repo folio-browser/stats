@@ -2,15 +2,15 @@
  "files": {
   "v161.0/Folio-161.0-linux-x86_64.complete.mar": {
    "id": 880701707,
-   "count": 4,
+   "count": 5,
    "retired": 7,
    "kind": "updates",
    "os": "linux"
   },
   "v161.0/Folio-161.0-windows-x86_64.complete.mar": {
-   "id": 880616816,
-   "count": 17,
-   "retired": 2,
+   "id": 885286455,
+   "count": 0,
+   "retired": 19,
    "kind": "updates",
    "os": "windows"
   },
@@ -22,9 +22,9 @@
    "os": "linux"
   },
   "v161.0/Folio-Setup.exe": {
-   "id": 880599758,
-   "count": 14,
-   "retired": 20,
+   "id": 885279744,
+   "count": 0,
+   "retired": 34,
    "kind": "downloads",
    "os": "windows"
   }
@@ -854,6 +854,21 @@
     "updates_windows": 19,
     "updates_linux": 11
    }
+  },
+  {
+   "t": "2026-12-15T13:40:04Z",
+   "real": {
+    "downloads_windows": 32,
+    "downloads_linux": 42,
+    "updates_windows": 19,
+    "updates_linux": 9
+   },
+   "raw": {
+    "downloads_windows": 34,
+    "downloads_linux": 45,
+    "updates_windows": 19,
+    "updates_linux": 12
+   }
   }
  ],
  "uploads": [
@@ -872,7 +887,15 @@
   {
    "t": "2026-12-14T16:52:16Z",
    "file": "v161.0/Folio-161.0-linux-x86_64.complete.mar"
+  },
+  {
+   "t": "2026-12-15T13:35:55Z",
+   "file": "v161.0/Folio-161.0-windows-x86_64.complete.mar"
+  },
+  {
+   "t": "2026-12-15T13:34:11Z",
+   "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-15T13:27:08Z"
+ "checked": "2026-12-15T13:40:04Z"
 }
