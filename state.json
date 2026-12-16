@@ -9,7 +9,7 @@
   },
   "v161.0/Folio-161.0-windows-x86_64.complete.mar": {
    "id": 885286455,
-   "count": 14,
+   "count": 15,
    "retired": 19,
    "kind": "updates",
    "os": "windows"
@@ -1274,6 +1274,21 @@
     "updates_windows": 33,
     "updates_linux": 25
    }
+  },
+  {
+   "t": "2026-12-16T17:40:47Z",
+   "real": {
+    "downloads_windows": 40,
+    "downloads_linux": 46,
+    "updates_windows": 34,
+    "updates_linux": 21
+   },
+   "raw": {
+    "downloads_windows": 42,
+    "downloads_linux": 49,
+    "updates_windows": 34,
+    "updates_linux": 25
+   }
   }
  ],
  "uploads": [
@@ -1310,5 +1325,5 @@
    "file": "v161.0/Folio-linux-x86_64.tar.xz"
   }
  ],
- "checked": "2026-12-16T17:37:46Z"
+ "checked": "2026-12-16T17:40:47Z"
 }
