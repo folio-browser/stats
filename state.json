@@ -2,7 +2,7 @@
  "files": {
   "v161.0/Folio-161.0-linux-x86_64.complete.mar": {
    "id": 892376656,
-   "count": 1,
+   "count": 2,
    "retired": 26,
    "kind": "updates",
    "os": "linux"
@@ -1409,6 +1409,21 @@
     "updates_windows": 37,
     "updates_linux": 27
    }
+  },
+  {
+   "t": "2026-12-17T13:40:29Z",
+   "real": {
+    "downloads_windows": 44,
+    "downloads_linux": 51,
+    "updates_windows": 37,
+    "updates_linux": 22
+   },
+   "raw": {
+    "downloads_windows": 46,
+    "downloads_linux": 54,
+    "updates_windows": 37,
+    "updates_linux": 28
+   }
   }
  ],
  "uploads": [
@@ -1477,5 +1492,5 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-17T13:30:12Z"
+ "checked": "2026-12-17T13:40:29Z"
 }
