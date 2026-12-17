@@ -4,7 +4,7 @@ keeps a running total per file: when a file's asset id changes, the old upload's
 Real = total - our own downloads (self.json) + downloads known from before tracking (baseline in self.json).
 Updates (.mar) = installed copies that are really used: every running Folio fetches each update once."""
 import json, os, time, urllib.request
-REPO = "folio-browser/desktop"
+REPOS = ["folio-browser/desktop", "folio-browser/android"]  # 2026-12-18: phone added
 CAT = {"Folio-Setup.exe": ("downloads", "windows"), "Folio-linux-x86_64.tar.xz": ("downloads", "linux"),
        "Folio-161.0-windows-x86_64.complete.mar": ("updates", "windows"), "Folio-161.0-linux-x86_64.complete.mar": ("updates", "linux")}
 def cat_of(name):
@@ -12,6 +12,7 @@ def cat_of(name):
     if name.endswith(".complete.mar"): return ("updates", "windows" if "windows" in name else "linux")
     if name.endswith(".exe"): return ("downloads", "windows")
     if name.endswith(".tar.xz"): return ("downloads", "linux")
+    if name.endswith(".apk"): return ("downloads", "android")
     return None
 def get(url):
     req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "folio-stats",
@@ -19,11 +20,11 @@ def get(url):
     return json.load(urllib.request.urlopen(req, timeout=30))
 state = json.load(open("state.json")) if os.path.exists("state.json") else {"files": {}, "history": [], "uploads": []}
 self_ = json.load(open("self.json"))
-for rel in get(f"https://api.github.com/repos/{REPO}/releases?per_page=100"):
+for rel in [r for REPO in REPOS for r in get(f"https://api.github.com/repos/{REPO}/releases?per_page=100")]:
     for a in rel["assets"]:
         c = cat_of(a["name"])
         if not c: continue
-        key = rel["tag_name"] + "/" + a["name"]
+        key = rel["tag_name"] + "/" + a["name"] if c[1] != "android" else "android/" + rel["tag_name"] + "/" + a["name"]
         f = state["files"].setdefault(key, {"id": a["id"], "count": 0, "retired": 0, "kind": c[0], "os": c[1]})
         if f["id"] != a["id"]:          # the file was replaced by a new upload: bank the old upload's count
             f["retired"] += f["count"]; f["id"] = a["id"]; f["count"] = 0
@@ -33,11 +34,13 @@ for rel in get(f"https://api.github.com/repos/{REPO}/releases?per_page=100"):
                     if k == c[1]: self_.setdefault("self", {}).setdefault(f"updates_{k}", 0); self_["self"][f"updates_{k}"] += n
         f["count"] = a["download_count"]
 tot = {f"{k}_{o}": 0 for k in ("downloads", "updates") for o in ("windows", "linux")}
+tot["downloads_android"] = 0
 for f in state["files"].values(): tot[f"{f['kind']}_{f['os']}"] += f["retired"] + f["count"]
 real = {k: max(0, v - self_.get("self", {}).get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in tot.items()}
 # Recompute every history point from its raw counts with the CURRENT self/baseline (2026-12-14): when a test download of ours
 # is added to self.json later, old points were too high and the feed showed a fake jump. Raw is the truth; never decreasing.
 def real_of(raw):
+    raw = {"downloads_android": 0, **raw}
     return {k: max(0, v - self_.get("self", {}).get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in raw.items()}
 fixed, best = [], {}
 for h in state["history"]:
@@ -58,9 +61,9 @@ if topic and prev:
     up = {k: real[k] - prev.get(k, 0) for k in real if real[k] > prev.get(k, 0)}
     if up:
         names = {"downloads_windows": "Windows download", "downloads_linux": "Linux download",
-                 "updates_windows": "Windows install updated", "updates_linux": "Linux install updated"}
+                 "updates_windows": "Windows install updated", "updates_linux": "Linux install updated", "downloads_android": "Android download"}
         lines = [f"+{n} {names[k]}{'s' if n > 1 and 'download' in k else ''}" for k, n in up.items()]
-        body = "\n".join(lines) + f"\nTotal: {real['downloads_windows'] + real['downloads_linux']} downloads, " \
+        body = "\n".join(lines) + f"\nTotal: {real['downloads_windows'] + real['downloads_linux'] + real['downloads_android']} downloads, " \
                f"{real['updates_windows'] + real['updates_linux']} active installs updated"
         req = urllib.request.Request("https://ntfy.sh/" + topic, data=body.encode(), method="POST",
                                      headers={"Title": "Folio: someone new!", "Tags": "tada", "Click": "https://folio-browser.github.io/stats/"})
