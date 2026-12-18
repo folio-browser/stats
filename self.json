@@ -1,10 +1,10 @@
 {
  "_doc": "self = downloads made by Sammy or Claude (tests, checks). baseline = real downloads known from before tracking. own_installs = Sammy's own Folio copies that fetch every update (added to self automatically on each new update upload).",
  "self": {
-  "downloads_windows": 3,
-  "downloads_linux": 3,
-  "updates_linux": 6,
-  "updates_windows": 0,
+  "downloads_windows": 4,
+  "downloads_linux": 4,
+  "updates_linux": 8,
+  "updates_windows": 2,
   "downloads_android": 1
  },
  "baseline": {
@@ -20,6 +20,7 @@
  "log": [
   "2026-12-14 +1 windows (download-back check), +1 linux (Island proof download)",
   "2026-12-14 +1 linux update: Sammy's own Folio fetched the 12-14 update at 14:31 when he reopened it",
-  "2026-12-18 +1 android: Claude's link check after publishing 0.1b (curl HEAD on the release URL, 2026-12-17 19:15)"
+  "2026-12-18 +1 android: Claude's link check after publishing 0.1b (curl HEAD on the release URL, 2026-12-17 19:15)",
+  "2026-12-19 0.4b publish: verify-release.sh downloaded tarball +1 linux, Setup.exe +1 windows, 2 linux + 2 windows .mar (complete + partial); link checks were HEAD only"
  ]
 }
