@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-18T20:45:34Z",
+ "checked": "2026-12-18T21:00:55Z",
  "real": {
   "downloads_windows": 48,
   "downloads_linux": 53,
@@ -50,6 +50,24 @@
    "retired": 0,
    "kind": "downloads",
    "os": "linux"
+  },
+  "v162.0.1/Folio-162.0.1-linux-x86_64.complete.mar": {
+   "id": 902935902,
+   "retired": 0,
+   "kind": "updates",
+   "os": "linux"
+  },
+  "v162.0.1/Folio-162.0.1-windows-x86_64.complete.mar": {
+   "id": 902972471,
+   "retired": 0,
+   "kind": "updates",
+   "os": "windows"
+  },
+  "v162.0.1/Folio-Setup.exe": {
+   "id": 902958145,
+   "retired": 0,
+   "kind": "downloads",
+   "os": "windows"
   }
  },
  "self": {
@@ -1757,11 +1775,11 @@
   {
    "t": "2026-12-18T20:45:34Z",
    "real": {
+    "downloads_android": 8,
     "downloads_windows": 48,
     "downloads_linux": 53,
     "updates_windows": 38,
-    "updates_linux": 23,
-    "downloads_android": 8
+    "updates_linux": 23
    },
    "raw": {
     "downloads_windows": 50,
