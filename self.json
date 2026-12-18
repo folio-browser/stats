@@ -4,7 +4,8 @@
   "downloads_windows": 3,
   "downloads_linux": 3,
   "updates_linux": 6,
-  "updates_windows": 0
+  "updates_windows": 0,
+  "downloads_android": 1
  },
  "baseline": {
   "downloads_windows": 1,
@@ -18,6 +19,7 @@
  },
  "log": [
   "2026-12-14 +1 windows (download-back check), +1 linux (Island proof download)",
-  "2026-12-14 +1 linux update: Sammy's own Folio fetched the 12-14 update at 14:31 when he reopened it"
+  "2026-12-14 +1 linux update: Sammy's own Folio fetched the 12-14 update at 14:31 when he reopened it",
+  "2026-12-18 +1 android: Claude's link check after publishing 0.1b (curl HEAD on the release URL, 2026-12-17 19:15)"
  ]
 }
