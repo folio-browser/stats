@@ -1626,11 +1626,11 @@
   {
    "t": "2026-12-18T07:17:33Z",
    "real": {
+    "downloads_android": 3,
     "downloads_windows": 46,
     "downloads_linux": 53,
     "updates_windows": 38,
-    "updates_linux": 23,
-    "downloads_android": 3
+    "updates_linux": 23
    },
    "raw": {
     "downloads_windows": 48,
@@ -1707,5 +1707,5 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-18T07:17:33Z"
+ "checked": "2026-12-18T07:33:04Z"
 }
