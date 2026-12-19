@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19T02:30:49Z",
+ "checked": "2026-12-19T02:42:43Z",
  "real": {
   "downloads_windows": 53,
   "downloads_linux": 57,
@@ -74,6 +74,30 @@
    "retired": 0,
    "kind": "downloads",
    "os": "android"
+  },
+  "v0.4.1b/Folio-162.0.1-linux-x86_64.complete.mar": {
+   "id": 904084694,
+   "retired": 0,
+   "kind": "updates",
+   "os": "linux"
+  },
+  "v0.4.1b/Folio-162.0.1-windows-x86_64.complete.mar": {
+   "id": 904091842,
+   "retired": 0,
+   "kind": "updates",
+   "os": "windows"
+  },
+  "v0.4.1b/Folio-linux-x86_64.tar.xz": {
+   "id": 904081687,
+   "retired": 0,
+   "kind": "downloads",
+   "os": "linux"
+  },
+  "v0.4.1b/Folio-Setup.exe": {
+   "id": 904088940,
+   "retired": 0,
+   "kind": "downloads",
+   "os": "windows"
   }
  },
  "self": {
