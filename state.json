@@ -97,6 +97,20 @@
    "retired": 0,
    "kind": "downloads",
    "os": "windows"
+  },
+  "v0.4.2b/Folio-linux-x86_64.tar.xz": {
+   "id": 911932869,
+   "count": 0,
+   "retired": 0,
+   "kind": "downloads",
+   "os": "linux"
+  },
+  "v0.4.2b/Folio-162.0.1-linux-x86_64.complete.mar": {
+   "id": 911966356,
+   "count": 0,
+   "retired": 0,
+   "kind": "updates",
+   "os": "linux"
   }
  },
  "history": [
@@ -2048,5 +2062,5 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-20T18:19:10Z"
+ "checked": "2026-12-20T18:34:47Z"
 }

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20T18:19:10Z",
+ "checked": "2026-12-20T18:34:47Z",
  "real": {
   "downloads_windows": 68,
   "downloads_linux": 62,
@@ -98,6 +98,18 @@
    "retired": 0,
    "kind": "downloads",
    "os": "windows"
+  },
+  "v0.4.2b/Folio-linux-x86_64.tar.xz": {
+   "id": 911932869,
+   "retired": 0,
+   "kind": "downloads",
+   "os": "linux"
+  },
+  "v0.4.2b/Folio-162.0.1-linux-x86_64.complete.mar": {
+   "id": 911966356,
+   "retired": 0,
+   "kind": "updates",
+   "os": "linux"
   }
  },
  "self": {
