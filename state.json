@@ -111,6 +111,13 @@
    "retired": 0,
    "kind": "updates",
    "os": "linux"
+  },
+  "v0.4.2b/Folio-Setup.exe": {
+   "id": 912003903,
+   "count": 0,
+   "retired": 0,
+   "kind": "downloads",
+   "os": "windows"
   }
  },
  "history": [
@@ -2062,5 +2069,5 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-20T18:34:47Z"
+ "checked": "2026-12-20T18:50:18Z"
 }
