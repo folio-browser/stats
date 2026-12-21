@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21T03:35:25Z",
+ "checked": "2026-12-21T03:51:04Z",
  "real": {
   "downloads_windows": 76,
   "downloads_linux": 66,
@@ -2098,11 +2098,11 @@
   {
    "t": "2026-12-21T03:35:25Z",
    "real": {
+    "downloads_android": 14,
     "downloads_windows": 76,
     "downloads_linux": 66,
     "updates_windows": 43,
-    "updates_linux": 27,
-    "downloads_android": 14
+    "updates_linux": 27
    },
    "raw": {
     "downloads_windows": 80,
