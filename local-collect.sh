@@ -2,7 +2,9 @@
 # Runs on Sammy's PC every minute (folio-stats.timer). GitHub's cron is unreliable (never fired 2026-12-14).
 # Pushes only when a count changes, or every run to keep "Updated" fresh.
 set -e
-cd /mnt/ssd/folio-stats
+cd "$(dirname "$(readlink -f "$0")")"  # its own clean clone: edits in another copy can't block the pull
+# No internet is not an error: skip this minute quietly.
+timeout 8 bash -c '</dev/tcp/github.com/443' 2>/dev/null || { echo "offline, skipped"; exit 0; }
 git pull -q --rebase
 export GH_TOKEN=$(gh auth token) NTFY_TOPIC=$(cat /mnt/ssd/firefox-build/release/.ntfy-topic)
 old=$(python3 -c "import json;s=json.load(open('stats.json'));print(json.dumps([s['raw'],s['real']]),s['checked'])")
