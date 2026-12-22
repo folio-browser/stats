@@ -49,29 +49,38 @@ for run in get("https://api.github.com/repos/folio-browser/folio-robots/actions/
         for system, o in (("ubuntu", "linux"), ("windows", "windows")):
             if any(j["name"].startswith(system) for j in jobs):
                 self_["self"][f"downloads_{o}"] = self_["self"].get(f"downloads_{o}", 0) + 1
+        note_self(run["created_at"])
     seen.append(run["id"])
 tot = {f"{k}_{o}": 0 for k in ("downloads", "updates") for o in ("windows", "linux")}
 tot["downloads_android"] = tot["updates_android"] = 0
 for f in state["files"].values(): tot[f"{f['kind']}_{f['os']}"] += f["retired"] + f["count"]
 real = {k: max(0, v - self_.get("self", {}).get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in tot.items()}
-# Recompute every history point from its raw counts with the CURRENT self/baseline (2026-12-14): when a test download of ours
-# is added to self.json later, old points were too high and the feed showed a fake jump. Raw is the truth; never decreasing.
-def real_of(raw):
+# History: each point subtracts only the test downloads that had happened BY THEN (self.json self_history = [time, self]).
+# Until 2026-12-22 today's total was taken off every past day, so the old chart was too low.
+times = self_.setdefault("self_history", [])
+def self_at(t):
+    out = {}
+    for when, s in times:
+        if when <= t: out = s
+    return out
+def real_of(raw, mine):
     raw = {"downloads_android": 0, "updates_android": 0, **raw}
-    return {k: max(0, v - self_.get("self", {}).get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in raw.items()}
-fixed, best = [], {}
-for h in state["history"]:
-    r = real_of(h["raw"]); r = {k: max(v, best.get(k, 0)) for k, v in r.items()}; best = r
-    if not fixed or fixed[-1]["real"] != r: fixed.append({"t": h["t"], "real": r, "raw": h["raw"]})
-state["history"] = fixed
-prev = state["history"][-1]["real"] if state["history"] else None
+    return {k: max(0, v - mine.get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in raw.items()}
+def note_self(t):           # remember when self changed (by hand: now; robots: when the run started)
+    if not times or times[-1][1] != self_["self"]: times.append([max(t, times[-1][0]) if times else t, dict(self_["self"])])
 now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-if prev != real: state["history"].append({"t": now, "real": real, "raw": tot})
+note_self(now)
+prev = state["history"][-1]["real"] if state["history"] else None
+if not state["history"] or state["history"][-1]["raw"] != tot: state["history"].append({"t": now, "raw": tot})
+later = real                # walking backwards: the past is never higher than what came after it
+for h in reversed(state["history"]):
+    later = h["real"] = {k: min(v, later.get(k, v)) for k, v in real_of(h["raw"], self_at(h["t"])).items()}
+shown = [h for i, h in enumerate(state["history"]) if not i or h["real"] != state["history"][i - 1]["real"]]
 state["checked"] = now
 json.dump(state, open("state.json", "w"), indent=1); json.dump(self_, open("self.json", "w"), indent=1)
 json.dump({"checked": now, "real": real, "raw": tot,
            "files": {k: {"id": f["id"], "retired": f["retired"], "kind": f["kind"], "os": f["os"]} for k, f in state["files"].items()}, "self": self_.get("self", {}), "baseline": self_.get("baseline", {}),
-           "history": state["history"], "uploads": state["uploads"][-30:]}, open("stats.json", "w"), indent=1)
+           "history": shown, "uploads": state["uploads"][-30:]}, open("stats.json", "w"), indent=1)
 # Phone ping (ntfy) only when a REAL number goes up.
 topic = os.environ.get("NTFY_TOPIC")
 if topic and prev:
