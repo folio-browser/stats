@@ -12,6 +12,7 @@ def cat_of(name):
     if name.endswith(".complete.mar"): return ("updates", "windows" if "windows" in name else "linux")
     if name.endswith(".exe"): return ("downloads", "windows")
     if name.endswith(".tar.xz"): return ("downloads", "linux")
+    if name == "Folio-android-update.apk" or name.startswith("Folio-android-from-"): return ("updates", "android")  # 0.3b on: the phone app updates itself from its own file, or a small patch
     if name.endswith(".apk"): return ("downloads", "android")
     return None
 def get(url):
@@ -34,13 +35,13 @@ for rel in [r for REPO in REPOS for r in get(f"https://api.github.com/repos/{REP
                     if k == c[1]: self_.setdefault("self", {}).setdefault(f"updates_{k}", 0); self_["self"][f"updates_{k}"] += n
         f["count"] = a["download_count"]
 tot = {f"{k}_{o}": 0 for k in ("downloads", "updates") for o in ("windows", "linux")}
-tot["downloads_android"] = 0
+tot["downloads_android"] = tot["updates_android"] = 0
 for f in state["files"].values(): tot[f"{f['kind']}_{f['os']}"] += f["retired"] + f["count"]
 real = {k: max(0, v - self_.get("self", {}).get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in tot.items()}
 # Recompute every history point from its raw counts with the CURRENT self/baseline (2026-12-14): when a test download of ours
 # is added to self.json later, old points were too high and the feed showed a fake jump. Raw is the truth; never decreasing.
 def real_of(raw):
-    raw = {"downloads_android": 0, **raw}
+    raw = {"downloads_android": 0, "updates_android": 0, **raw}
     return {k: max(0, v - self_.get("self", {}).get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in raw.items()}
 fixed, best = [], {}
 for h in state["history"]:
@@ -61,10 +62,10 @@ if topic and prev:
     up = {k: real[k] - prev.get(k, 0) for k in real if real[k] > prev.get(k, 0)}
     if up:
         names = {"downloads_windows": "Windows download", "downloads_linux": "Linux download",
-                 "updates_windows": "Windows install updated", "updates_linux": "Linux install updated", "downloads_android": "Android download"}
+                 "updates_windows": "Windows install updated", "updates_linux": "Linux install updated", "updates_android": "Android install updated", "downloads_android": "Android download"}
         lines = [f"+{n} {names[k]}{'s' if n > 1 and 'download' in k else ''}" for k, n in up.items()]
         body = "\n".join(lines) + f"\nTotal: {real['downloads_windows'] + real['downloads_linux'] + real['downloads_android']} downloads, " \
-               f"{real['updates_windows'] + real['updates_linux']} active installs updated"
+               f"{real['updates_windows'] + real['updates_linux'] + real['updates_android']} active installs updated"
         req = urllib.request.Request("https://ntfy.sh/" + topic, data=body.encode(), method="POST",
                                      headers={"Title": "Folio: someone new!", "Tags": "tada", "Click": "https://folio-browser.github.io/stats/"})
         urllib.request.urlopen(req, timeout=20)

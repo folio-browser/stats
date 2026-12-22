@@ -202,7 +202,7 @@ function draw() {
 }
 function feed() {
   const items = [], h = S.history, names = { downloads_windows: ["down", "Downloaded on Windows"], downloads_linux: ["down", "Downloaded on Linux"],
-    updates_windows: ["using", "A Windows copy updated"], updates_linux: ["using", "A Linux copy updated"], downloads_android: ["down", "Downloaded on Android"] };
+    updates_windows: ["using", "A Windows copy updated"], updates_linux: ["using", "A Linux copy updated"], downloads_android: ["down", "Downloaded on Android"], updates_android: ["using", "An Android copy updated"] };
   for (let i = 1; i < h.length; i++) for (const k in names) { const n = (h[i].real[k] || 0) - (h[i - 1].real[k] || 0); if (n > 0) items.push({ t: h[i].t, k, n }); }
   if (h.length) for (const k in names) if ((h[0].real[k] || 0) > 0) items.push({ t: h[0].t, k, n: h[0].real[k], first: true });
   items.sort((a, b) => new Date(b.t) - new Date(a.t));
@@ -212,7 +212,7 @@ function feed() {
   }).join("");
 }
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
-  kind = b.dataset.kind; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("key-and").hidden = kind !== "downloads"; placePill(); draw();
+  kind = b.dataset.kind; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); placePill(); draw();
 }));
 function placePill() { const on = document.querySelector('.seg button[aria-pressed="true"]'), pill = document.querySelector(".seg .pill");
   pill.style.left = on.offsetLeft + "px"; pill.style.width = on.offsetWidth + "px"; }
@@ -224,9 +224,9 @@ function apply(s) {
   $("checked").textContent = "Updated " + ago(s.checked);
   const key = JSON.stringify(r) + s.history.length; if (key === lastKey) return; lastKey = key;
   countUp(document.querySelector('[data-count="dl"]'), r.downloads_windows + r.downloads_linux + (r.downloads_android || 0));
-  countUp(document.querySelector('[data-count="up"]'), r.updates_windows + r.updates_linux);
+  countUp(document.querySelector('[data-count="up"]'), r.updates_windows + r.updates_linux + (r.updates_android || 0));
   $("dl-plat").innerHTML = chip("windows", r.downloads_windows) + chip("linux", r.downloads_linux) + chip("android", r.downloads_android || 0);
-  $("up-plat").innerHTML = chip("windows", r.updates_windows) + chip("linux", r.updates_linux);
+  $("up-plat").innerHTML = chip("windows", r.updates_windows) + chip("linux", r.updates_linux) + chip("android", r.updates_android || 0);
   placePill(); draw(); feed();
 }
 const load = first => fetch((first ? "stats.json?" : LIVE) + Date.now(), { cache: "no-store", headers: first ? {} : { Accept: "application/vnd.github.raw+json" } }).then(r => r.json()).then(apply)
