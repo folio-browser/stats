@@ -3,7 +3,7 @@ GitHub's download_count restarts whenever a release file is replaced (every Foli
 keeps a running total per file: when a file's asset id changes, the old upload's last count is banked as 'retired'.
 Real = total - our own downloads (self.json) + downloads known from before tracking (baseline in self.json).
 Updates (.mar) = installed copies that are really used: every running Folio fetches each update once."""
-import json, os, time, urllib.request
+import calendar, json, os, sys, time, urllib.request
 REPOS = ["folio-browser/desktop", "folio-browser/android"]  # 2026-12-18: phone added
 CAT = {"Folio-Setup.exe": ("downloads", "windows"), "Folio-linux-x86_64.tar.xz": ("downloads", "linux"),
        "Folio-161.0-windows-x86_64.complete.mar": ("updates", "windows"), "Folio-161.0-linux-x86_64.complete.mar": ("updates", "linux")}
@@ -34,6 +34,22 @@ for rel in [r for REPO in REPOS for r in get(f"https://api.github.com/repos/{REP
                 for k, n in self_.get("own_installs", {}).items():
                     if k == c[1]: self_.setdefault("self", {}).setdefault(f"updates_{k}", 0); self_["self"][f"updates_{k}"] += n
         f["count"] = a["download_count"]
+# Our test robots download the public release: subtract them HERE, or they show as real people and the number drops later when
+# someone fixes self.json by hand (184 -> 177 on 2026-12-22). Read AFTER the release counts. While a run is under 10 minutes
+# old nothing is published, so its download is never shown and never subtracted before GitHub has counted it.
+seen = self_.setdefault("robot_runs", [])
+for run in get("https://api.github.com/repos/folio-browser/folio-robots/actions/workflows/robots.yml/runs?per_page=30")["workflow_runs"]:
+    if run["id"] in seen: continue
+    if time.time() - calendar.timegm(time.strptime(run["created_at"], "%Y-%m-%dT%H:%M:%SZ")) < 600:
+        print("robot run in progress, holding"); sys.exit(0)
+    title = run["display_title"]           # "robots <tag> from <repo>"; runs before 2026-12-22 are just "robots"
+    if " from " in title and title.split(" from ")[1] not in REPOS: seen.append(run["id"]); continue
+    jobs = get(run["jobs_url"] + "?per_page=100")["jobs"]
+    if any(j["name"] == "folio" and j["conclusion"] == "success" for j in jobs):
+        for system, o in (("ubuntu", "linux"), ("windows", "windows")):
+            if any(j["name"].startswith(system) for j in jobs):
+                self_["self"][f"downloads_{o}"] = self_["self"].get(f"downloads_{o}", 0) + 1
+    seen.append(run["id"])
 tot = {f"{k}_{o}": 0 for k in ("downloads", "updates") for o in ("windows", "linux")}
 tot["downloads_android"] = tot["updates_android"] = 0
 for f in state["files"].values(): tot[f"{f['kind']}_{f['os']}"] += f["retired"] + f["count"]

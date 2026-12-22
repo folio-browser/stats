@@ -15,7 +15,7 @@ if [ "${old% *}" != "$new" ] || [ $age -gt 900 ]; then
   git add state.json self.json stats.json
   git diff --cached --quiet || { git commit -qm "stats $(date -u +%FT%TZ) (local)"; git push -q || { git pull -q --rebase && git push -q; }; }
 else
-  git checkout -q -- state.json stats.json
+  git checkout -q -- state.json stats.json self.json
 fi
 
 # Every run: put stats.json on the "data" branch via the API (no Pages rebuild, no CDN cache). The page reads it there.
