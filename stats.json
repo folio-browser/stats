@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22T14:00:34Z",
+ "checked": "2026-12-22T14:15:35Z",
  "real": {
   "downloads_windows": 82,
   "downloads_linux": 71,
@@ -167,6 +167,18 @@
   },
   "v0.5.1b/Folio-Setup.exe": {
    "id": 920991305,
+   "retired": 0,
+   "kind": "downloads",
+   "os": "windows"
+  },
+  "v0.5.2b/Folio-162.0.1-windows-x86_64.complete.mar": {
+   "id": 921947777,
+   "retired": 0,
+   "kind": "updates",
+   "os": "windows"
+  },
+  "v0.5.2b/Folio-Setup.exe": {
+   "id": 921947784,
    "retired": 0,
    "kind": "downloads",
    "os": "windows"
