@@ -1,8 +1,8 @@
 {
  "_doc": "self = downloads made by Sammy or Claude (tests, checks). baseline = real downloads known from before tracking. own_installs = Sammy's own Folio copies that fetch every update (added to self automatically on each new update upload).",
  "self": {
-  "downloads_windows": 7,
-  "downloads_linux": 7,
+  "downloads_windows": 13,
+  "downloads_linux": 8,
   "updates_linux": 11,
   "updates_windows": 4,
   "downloads_android": 1
@@ -25,6 +25,7 @@
   "2026-12-19 0.4.1b publish: verify-release.sh downloaded tarball +1 linux, Setup.exe +1 windows, linux complete + 2 partials (+3), windows complete + 1 partial (+2); wintest used its own release (not counted)",
   "2026-12-20 0.4.2b publish: +1 linux (download-back check); verify-release.sh compares digests and sends HEAD only now",
   "2026-12-21 0.5b publish: +1 linux (download-back check)",
-  "2026-12-22 0.5.2b tests: +2 windows (two test machines fetched the public 0.5.1b Setup)"
+  "2026-12-22 0.5.2b tests: +2 windows (two test machines fetched the public 0.5.1b Setup)",
+  "2026-12-22 0.5.3b tests: +2 windows (two test machines fetched public 0.5.2b Setup), robots +4 windows (0.5.2b trial, 3 runs on 0.5.3b, one cancelled but already downloaded) and +1 linux (0.5.2b trial)"
  ]
 }
