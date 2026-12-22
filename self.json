@@ -2,7 +2,7 @@
  "_doc": "self = downloads made by Sammy or Claude (tests, checks). baseline = real downloads known from before tracking. own_installs = Sammy's own Folio copies that fetch every update (added to self automatically on each new update upload).",
  "self": {
   "downloads_windows": 13,
-  "downloads_linux": 9,
+  "downloads_linux": 16,
   "updates_linux": 11,
   "updates_windows": 4,
   "downloads_android": 1
@@ -26,7 +26,8 @@
   "2026-12-20 0.4.2b publish: +1 linux (download-back check); verify-release.sh compares digests and sends HEAD only now",
   "2026-12-21 0.5b publish: +1 linux (download-back check)",
   "2026-12-22 0.5.2b tests: +2 windows (two test machines fetched the public 0.5.1b Setup)",
-  "2026-12-22 0.5.3b tests: +2 windows (two test machines fetched public 0.5.2b Setup), robots +4 windows (0.5.2b trial, 3 runs on 0.5.3b, one cancelled but already downloaded) and +1 linux (0.5.2b trial)"
+  "2026-12-22 0.5.3b tests: +2 windows (two test machines fetched public 0.5.2b Setup), robots +4 windows (0.5.2b trial, 3 runs on 0.5.3b, one cancelled but already downloaded) and +1 linux (0.5.2b trial)",
+  "2026-12-22 0.5.3b Linux publish: +7 linux (folio-robots 'opens' run on the public release: 7 systems fetch the tarball)"
  ],
  "robot_runs": [
   51124614724,
