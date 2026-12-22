@@ -2524,7 +2524,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 76,
-    "downloads_linux": 67,
+    "downloads_linux": 66,
     "updates_windows": 43,
     "updates_linux": 27
    }
@@ -2542,7 +2542,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 77,
-    "downloads_linux": 67,
+    "downloads_linux": 66,
     "updates_windows": 43,
     "updates_linux": 27
    }
@@ -2560,7 +2560,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 78,
-    "downloads_linux": 68,
+    "downloads_linux": 66,
     "updates_windows": 43,
     "updates_linux": 27
    }
@@ -2578,7 +2578,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 78,
-    "downloads_linux": 69,
+    "downloads_linux": 66,
     "updates_windows": 43,
     "updates_linux": 27
    }
@@ -2596,7 +2596,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 79,
-    "downloads_linux": 69,
+    "downloads_linux": 66,
     "updates_windows": 44,
     "updates_linux": 28
    }
@@ -2614,7 +2614,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 79,
-    "downloads_linux": 69,
+    "downloads_linux": 66,
     "updates_windows": 44,
     "updates_linux": 29
    }
@@ -2632,7 +2632,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 80,
-    "downloads_linux": 70,
+    "downloads_linux": 66,
     "updates_windows": 45,
     "updates_linux": 29
    }
@@ -2650,7 +2650,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 81,
-    "downloads_linux": 70,
+    "downloads_linux": 66,
     "updates_windows": 45,
     "updates_linux": 29
    }
@@ -2668,7 +2668,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 82,
-    "downloads_linux": 71,
+    "downloads_linux": 66,
     "updates_windows": 45,
     "updates_linux": 29
    }
@@ -2686,7 +2686,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 82,
-    "downloads_linux": 71,
+    "downloads_linux": 66,
     "updates_windows": 45,
     "updates_linux": 29
    }
@@ -2704,7 +2704,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 82,
-    "downloads_linux": 71,
+    "downloads_linux": 66,
     "updates_windows": 47,
     "updates_linux": 29
    }
@@ -2722,7 +2722,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 82,
-    "downloads_linux": 71,
+    "downloads_linux": 66,
     "updates_windows": 47,
     "updates_linux": 30
    }
@@ -2740,7 +2740,7 @@
     "downloads_android": 15,
     "updates_android": 0,
     "downloads_windows": 83,
-    "downloads_linux": 71,
+    "downloads_linux": 66,
     "updates_windows": 47,
     "updates_linux": 30
    }
@@ -2759,7 +2759,7 @@
     "downloads_android": 16,
     "updates_android": 1,
     "downloads_windows": 83,
-    "downloads_linux": 71,
+    "downloads_linux": 66,
     "updates_windows": 47,
     "updates_linux": 30
    }
@@ -2778,7 +2778,7 @@
     "downloads_android": 17,
     "updates_android": 1,
     "downloads_windows": 83,
-    "downloads_linux": 71,
+    "downloads_linux": 66,
     "updates_windows": 47,
     "updates_linux": 30
    }
@@ -2797,7 +2797,7 @@
     "downloads_android": 17,
     "updates_android": 1,
     "downloads_windows": 84,
-    "downloads_linux": 71,
+    "downloads_linux": 66,
     "updates_windows": 47,
     "updates_linux": 30
    }
@@ -2816,7 +2816,7 @@
     "downloads_android": 17,
     "updates_android": 1,
     "downloads_windows": 84,
-    "downloads_linux": 72,
+    "downloads_linux": 66,
     "updates_windows": 47,
     "updates_linux": 30
    }
@@ -2835,7 +2835,7 @@
     "downloads_android": 17,
     "updates_android": 1,
     "downloads_windows": 85,
-    "downloads_linux": 72,
+    "downloads_linux": 66,
     "updates_windows": 48,
     "updates_linux": 30
    }
@@ -2854,7 +2854,7 @@
     "downloads_android": 17,
     "updates_android": 1,
     "downloads_windows": 87,
-    "downloads_linux": 73,
+    "downloads_linux": 66,
     "updates_windows": 49,
     "updates_linux": 31
    }
@@ -2873,7 +2873,7 @@
     "downloads_android": 17,
     "updates_android": 1,
     "downloads_windows": 87,
-    "downloads_linux": 73,
+    "downloads_linux": 66,
     "updates_windows": 49,
     "updates_linux": 31
    }
@@ -2892,7 +2892,7 @@
     "downloads_android": 17,
     "updates_android": 1,
     "downloads_windows": 87,
-    "downloads_linux": 73,
+    "downloads_linux": 66,
     "updates_windows": 49,
     "updates_linux": 31
    }
@@ -2964,5 +2964,5 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-22T19:34:12Z"
+ "checked": "2026-12-22T19:37:08Z"
 }
