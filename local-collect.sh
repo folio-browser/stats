@@ -5,6 +5,8 @@ set -e
 cd "$(dirname "$(readlink -f "$0")")"  # its own clean clone: edits in another copy can't block the pull
 # No internet is not an error: skip this minute quietly.
 timeout 8 bash -c '</dev/tcp/github.com/443' 2>/dev/null || { echo "offline, skipped"; exit 0; }
+# Leftovers of a run that died halfway would block the pull forever. They are recounted below, so drop them.
+git checkout -q -- state.json self.json stats.json
 git pull -q --rebase
 export GH_TOKEN=$(gh auth token) NTFY_TOPIC=$(cat /mnt/ssd/firefox-build/release/.ntfy-topic)
 old=$(python3 -c "import json;s=json.load(open('stats.json'));print(json.dumps([s['raw'],s['real']]),s['checked'])")

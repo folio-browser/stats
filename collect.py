@@ -93,5 +93,6 @@ if topic and prev:
                f"{real['updates_windows'] + real['updates_linux'] + real['updates_android']} active installs updated"
         req = urllib.request.Request("https://ntfy.sh/" + topic, data=body.encode(), method="POST",
                                      headers={"Title": "Folio: someone new!", "Tags": "tada", "Click": "https://folio-browser.github.io/stats/"})
-        urllib.request.urlopen(req, timeout=20)
+        try: urllib.request.urlopen(req, timeout=20)
+        except Exception as e: print("ping not sent:", e, file=sys.stderr)  # a failed ping must never stop the counting
 print(json.dumps(real))
