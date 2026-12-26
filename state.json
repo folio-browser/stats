@@ -268,7 +268,7 @@
   },
   "v0.5.4b/Folio-linux-x86_64.tar.xz": {
    "id": 928698123,
-   "count": 76,
+   "count": 80,
    "retired": 0,
    "kind": "downloads",
    "os": "linux"
@@ -6420,6 +6420,25 @@
     "updates_windows": 54,
     "updates_linux": 37
    }
+  },
+  {
+   "t": "2026-12-26T04:47:00Z",
+   "raw": {
+    "downloads_windows": 586,
+    "downloads_linux": 174,
+    "updates_windows": 58,
+    "updates_linux": 48,
+    "downloads_android": 916,
+    "updates_android": 80
+   },
+   "real": {
+    "downloads_android": 915,
+    "updates_android": 80,
+    "downloads_windows": 574,
+    "downloads_linux": 157,
+    "updates_windows": 54,
+    "updates_linux": 37
+   }
   }
  ],
  "uploads": [
@@ -6488,5 +6507,5 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-26T04:40:54Z"
+ "checked": "2026-12-26T04:47:00Z"
 }
