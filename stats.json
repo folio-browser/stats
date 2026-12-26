@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-26T09:51:38Z",
+ "checked": "2026-12-26T09:53:38Z",
  "real": {
   "downloads_windows": 1316,
   "downloads_linux": 302,
   "updates_windows": 63,
   "updates_linux": 41,
   "downloads_android": 1891,
-  "updates_android": 185
+  "updates_android": 188
  },
  "raw": {
   "downloads_windows": 1328,
@@ -14,7 +14,7 @@
   "updates_windows": 67,
   "updates_linux": 52,
   "downloads_android": 1892,
-  "updates_android": 185
+  "updates_android": 188
  },
  "files": {
   "v161.0/Folio-161.0-linux-x86_64.complete.mar": {
@@ -8064,6 +8064,25 @@
    "real": {
     "downloads_android": 1891,
     "updates_android": 185,
+    "downloads_windows": 1316,
+    "downloads_linux": 302,
+    "updates_windows": 63,
+    "updates_linux": 41
+   }
+  },
+  {
+   "t": "2026-12-26T09:53:38Z",
+   "raw": {
+    "downloads_windows": 1328,
+    "downloads_linux": 319,
+    "updates_windows": 67,
+    "updates_linux": 52,
+    "downloads_android": 1892,
+    "updates_android": 188
+   },
+   "real": {
+    "downloads_android": 1891,
+    "updates_android": 188,
     "downloads_windows": 1316,
     "downloads_linux": 302,
     "updates_windows": 63,
