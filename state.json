@@ -261,14 +261,14 @@
   },
   "v0.5.4b/Folio-Setup.exe": {
    "id": 923935506,
-   "count": 2107,
+   "count": 2117,
    "retired": 0,
    "kind": "downloads",
    "os": "windows"
   },
   "v0.5.4b/Folio-linux-x86_64.tar.xz": {
    "id": 928698123,
-   "count": 383,
+   "count": 387,
    "retired": 0,
    "kind": "downloads",
    "os": "linux"
@@ -10942,6 +10942,25 @@
     "updates_windows": 81,
     "updates_linux": 48
    }
+  },
+  {
+   "t": "2026-12-26T18:11:48Z",
+   "raw": {
+    "downloads_windows": 2237,
+    "downloads_linux": 482,
+    "updates_windows": 85,
+    "updates_linux": 59,
+    "downloads_android": 2733,
+    "updates_android": 248
+   },
+   "real": {
+    "downloads_android": 2732,
+    "updates_android": 248,
+    "downloads_windows": 2222,
+    "downloads_linux": 465,
+    "updates_windows": 81,
+    "updates_linux": 48
+   }
   }
  ],
  "uploads": [
@@ -11010,5 +11029,5 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-26T18:05:00Z"
+ "checked": "2026-12-26T18:11:48Z"
 }
