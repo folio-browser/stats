@@ -219,7 +219,7 @@
   },
   "android/v0.3b/Folio-android.apk": {
    "id": 922731713,
-   "count": 327,
+   "count": 343,
    "retired": 0,
    "kind": "downloads",
    "os": "android"
@@ -5166,6 +5166,25 @@
     "updates_windows": 52,
     "updates_linux": 36
    }
+  },
+  {
+   "t": "2026-12-26T01:11:33Z",
+   "raw": {
+    "downloads_windows": 319,
+    "downloads_linux": 142,
+    "updates_windows": 56,
+    "updates_linux": 47,
+    "downloads_android": 360,
+    "updates_android": 27
+   },
+   "real": {
+    "downloads_android": 359,
+    "updates_android": 27,
+    "downloads_windows": 307,
+    "downloads_linux": 125,
+    "updates_windows": 52,
+    "updates_linux": 36
+   }
   }
  ],
  "uploads": [
@@ -5234,5 +5253,5 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-26T01:10:33Z"
+ "checked": "2026-12-26T01:11:33Z"
 }
