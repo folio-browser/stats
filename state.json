@@ -261,7 +261,7 @@
   },
   "v0.5.4b/Folio-Setup.exe": {
    "id": 923935506,
-   "count": 144,
+   "count": 152,
    "retired": 0,
    "kind": "downloads",
    "os": "windows"
@@ -4976,6 +4976,25 @@
     "updates_windows": 52,
     "updates_linux": 36
    }
+  },
+  {
+   "t": "2026-12-26T00:13:57Z",
+   "raw": {
+    "downloads_windows": 257,
+    "downloads_linux": 138,
+    "updates_windows": 56,
+    "updates_linux": 47,
+    "downloads_android": 269,
+    "updates_android": 20
+   },
+   "real": {
+    "downloads_android": 268,
+    "updates_android": 20,
+    "downloads_windows": 245,
+    "downloads_linux": 121,
+    "updates_windows": 52,
+    "updates_linux": 36
+   }
   }
  ],
  "uploads": [
@@ -5044,5 +5063,5 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-26T00:11:55Z"
+ "checked": "2026-12-26T00:13:57Z"
 }
