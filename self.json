@@ -1,7 +1,7 @@
 {
  "_doc": "self = downloads made by Sammy or Claude (tests, checks). baseline = real downloads known from before tracking. own_installs = Sammy's own Folio copies that fetch every update (added to self automatically on each new update upload).",
  "self": {
-  "downloads_windows": 13,
+  "downloads_windows": 16,
   "downloads_linux": 17,
   "updates_linux": 11,
   "updates_windows": 4,
@@ -28,7 +28,8 @@
   "2026-12-22 0.5.2b tests: +2 windows (two test machines fetched the public 0.5.1b Setup)",
   "2026-12-22 0.5.3b tests: +2 windows (two test machines fetched public 0.5.2b Setup), robots +4 windows (0.5.2b trial, 3 runs on 0.5.3b, one cancelled but already downloaded) and +1 linux (0.5.2b trial)",
   "2026-12-22 0.5.3b Linux publish: +7 linux (folio-robots 'opens' run on the public release: 7 systems fetch the tarball)",
-  "2026-12-22 +1 linux (folio-robots 'trackers' run)"
+  "2026-12-22 +1 linux (folio-robots 'trackers' run)",
+  "2026-12-26 +3 windows (three private wintest runs downloaded the public 0.5.4b installer)"
  ],
  "robot_runs": [
   51124614724,
@@ -225,6 +226,36 @@
    "2026-12-22T20:19:32Z",
    {
     "downloads_windows": 13,
+    "downloads_linux": 17,
+    "updates_linux": 11,
+    "updates_windows": 4,
+    "downloads_android": 1
+   }
+  ],
+  [
+   "2026-12-26T13:25:30Z",
+   {
+    "downloads_windows": 14,
+    "downloads_linux": 17,
+    "updates_linux": 11,
+    "updates_windows": 4,
+    "downloads_android": 1
+   }
+  ],
+  [
+   "2026-12-26T13:43:00Z",
+   {
+    "downloads_windows": 15,
+    "downloads_linux": 17,
+    "updates_linux": 11,
+    "updates_windows": 4,
+    "downloads_android": 1
+   }
+  ],
+  [
+   "2026-12-26T14:24:00Z",
+   {
+    "downloads_windows": 16,
     "downloads_linux": 17,
     "updates_linux": 11,
     "updates_windows": 4,
