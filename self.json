@@ -2,7 +2,7 @@
  "_doc": "self = downloads made by Sammy or Claude (tests, checks). baseline = real downloads known from before tracking. own_installs = Sammy's own Folio copies that fetch every update (added to self automatically on each new update upload).",
  "self": {
   "downloads_windows": 16,
-  "downloads_linux": 19,
+  "downloads_linux": 20,
   "updates_linux": 11,
   "updates_windows": 4,
   "downloads_android": 1
@@ -31,7 +31,8 @@
   "2026-12-22 +1 linux (folio-robots 'trackers' run)",
   "2026-12-26 +3 windows (three private wintest runs downloaded the public 0.5.4b installer)",
   "2026-12-27 +1 linux (folio-robots 'trackers' run on 0.5.4b)",
-  "2026-12-27 +1 linux (corrected tracker count, private wintest branch, 0.5.4b tarball)"
+  "2026-12-27 +1 linux (corrected tracker count, private wintest branch, 0.5.4b tarball)",
+  "2026-12-27 +1 linux (page pictures for the tracker count, private wintest branch, 0.5.4b tarball)"
  ],
  "robot_runs": [
   51124614724,
