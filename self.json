@@ -1,8 +1,8 @@
 {
  "_doc": "self = downloads made by Sammy or Claude (tests, checks). baseline = real downloads known from before tracking. own_installs = Sammy's own Folio copies that fetch every update (added to self automatically on each new update upload).",
  "self": {
-  "downloads_windows": 16,
-  "downloads_linux": 21,
+  "downloads_windows": 17,
+  "downloads_linux": 22,
   "updates_linux": 11,
   "updates_windows": 4,
   "downloads_android": 1
@@ -40,7 +40,8 @@
   51126571416,
   51129396819,
   51129616531,
-  51145111433
+  51145111433,
+  52044428301
  ],
  "self_history": [
   [
@@ -261,6 +262,16 @@
    {
     "downloads_windows": 16,
     "downloads_linux": 17,
+    "updates_linux": 11,
+    "updates_windows": 4,
+    "downloads_android": 1
+   }
+  ],
+  [
+   "2026-12-27T02:28:06Z",
+   {
+    "downloads_windows": 17,
+    "downloads_linux": 22,
     "updates_linux": 11,
     "updates_windows": 4,
     "downloads_android": 1
