@@ -21,6 +21,17 @@ def get(url):
     return json.load(urllib.request.urlopen(req, timeout=30))
 state = json.load(open("state.json")) if os.path.exists("state.json") else {"files": {}, "history": [], "uploads": []}
 self_ = json.load(open("self.json"))
+times = self_.setdefault("self_history", [])
+def self_at(t):
+    out = {}
+    for when, s in times:
+        if when <= t: out = s
+    return out
+def real_of(raw, mine):
+    raw = {"downloads_android": 0, "updates_android": 0, **raw}
+    return {k: max(0, v - mine.get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in raw.items()}
+def note_self(t):           # remember when self changed (by hand: now; robots: when the run started)
+    if not times or times[-1][1] != self_["self"]: times.append([max(t, times[-1][0]) if times else t, dict(self_["self"])])
 for rel in [r for REPO in REPOS for r in get(f"https://api.github.com/repos/{REPO}/releases?per_page=100")]:
     for a in rel["assets"]:
         c = cat_of(a["name"])
@@ -57,17 +68,6 @@ for f in state["files"].values(): tot[f"{f['kind']}_{f['os']}"] += f["retired"] 
 real = {k: max(0, v - self_.get("self", {}).get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in tot.items()}
 # History: each point subtracts only the test downloads that had happened BY THEN (self.json self_history = [time, self]).
 # Until 2026-12-22 today's total was taken off every past day, so the old chart was too low.
-times = self_.setdefault("self_history", [])
-def self_at(t):
-    out = {}
-    for when, s in times:
-        if when <= t: out = s
-    return out
-def real_of(raw, mine):
-    raw = {"downloads_android": 0, "updates_android": 0, **raw}
-    return {k: max(0, v - mine.get(k, 0)) + self_.get("baseline", {}).get(k, 0) for k, v in raw.items()}
-def note_self(t):           # remember when self changed (by hand: now; robots: when the run started)
-    if not times or times[-1][1] != self_["self"]: times.append([max(t, times[-1][0]) if times else t, dict(self_["self"])])
 now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 note_self(now)
 prev = state["history"][-1]["real"] if state["history"] else None
