@@ -254,7 +254,7 @@
   },
   "v0.5.4b/Folio-162.0.1-windows-x86_64.complete.mar": {
    "id": 923935505,
-   "count": 56,
+   "count": 57,
    "retired": 0,
    "kind": "updates",
    "os": "windows"
@@ -17136,6 +17136,25 @@
     "updates_windows": 107,
     "updates_linux": 55
    }
+  },
+  {
+   "t": "2026-12-29T16:02:31Z",
+   "raw": {
+    "downloads_windows": 5105,
+    "downloads_linux": 997,
+    "updates_windows": 112,
+    "updates_linux": 66,
+    "downloads_android": 5052,
+    "updates_android": 429
+   },
+   "real": {
+    "downloads_android": 5051,
+    "updates_android": 429,
+    "downloads_windows": 5089,
+    "downloads_linux": 975,
+    "updates_windows": 108,
+    "updates_linux": 55
+   }
   }
  ],
  "uploads": [
@@ -17204,5 +17223,5 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-29T16:01:20Z"
+ "checked": "2026-12-29T16:02:31Z"
 }
