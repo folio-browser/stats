@@ -219,7 +219,7 @@
   },
   "android/v0.3b/Folio-android.apk": {
    "id": 922731713,
-   "count": 5009,
+   "count": 5026,
    "retired": 0,
    "kind": "downloads",
    "os": "android"
@@ -261,14 +261,14 @@
   },
   "v0.5.4b/Folio-Setup.exe": {
    "id": 923935506,
-   "count": 4954,
+   "count": 4974,
    "retired": 0,
    "kind": "downloads",
    "os": "windows"
   },
   "v0.5.4b/Folio-linux-x86_64.tar.xz": {
    "id": 928698123,
-   "count": 898,
+   "count": 900,
    "retired": 0,
    "kind": "downloads",
    "os": "linux"
@@ -17117,6 +17117,25 @@
     "updates_windows": 107,
     "updates_linux": 55
    }
+  },
+  {
+   "t": "2026-12-29T16:01:20Z",
+   "raw": {
+    "downloads_windows": 5105,
+    "downloads_linux": 997,
+    "updates_windows": 111,
+    "updates_linux": 66,
+    "downloads_android": 5052,
+    "updates_android": 429
+   },
+   "real": {
+    "downloads_android": 5051,
+    "updates_android": 429,
+    "downloads_windows": 5089,
+    "downloads_linux": 975,
+    "updates_windows": 107,
+    "updates_linux": 55
+   }
   }
  ],
  "uploads": [
@@ -17185,5 +17204,5 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-29T15:57:11Z"
+ "checked": "2026-12-29T16:01:20Z"
 }
