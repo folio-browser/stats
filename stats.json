@@ -1,16 +1,16 @@
 {
- "checked": "2026-12-29T23:12:17Z",
+ "checked": "2026-12-29T23:13:29Z",
  "real": {
-  "downloads_windows": 5534,
-  "downloads_linux": 1055,
+  "downloads_windows": 5537,
+  "downloads_linux": 1057,
   "updates_windows": 111,
   "updates_linux": 55,
   "downloads_android": 5289,
   "updates_android": 447
  },
  "raw": {
-  "downloads_windows": 5550,
-  "downloads_linux": 1077,
+  "downloads_windows": 5553,
+  "downloads_linux": 1079,
   "updates_windows": 115,
   "updates_linux": 66,
   "downloads_android": 5290,
@@ -18972,6 +18972,25 @@
     "updates_android": 447,
     "downloads_windows": 5534,
     "downloads_linux": 1055,
+    "updates_windows": 111,
+    "updates_linux": 55
+   }
+  },
+  {
+   "t": "2026-12-29T23:13:29Z",
+   "raw": {
+    "downloads_windows": 5553,
+    "downloads_linux": 1079,
+    "updates_windows": 115,
+    "updates_linux": 66,
+    "downloads_android": 5290,
+    "updates_android": 447
+   },
+   "real": {
+    "downloads_android": 5289,
+    "updates_android": 447,
+    "downloads_windows": 5537,
+    "downloads_linux": 1057,
     "updates_windows": 111,
     "updates_linux": 55
    }
