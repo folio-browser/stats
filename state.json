@@ -24611,29 +24611,29 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-30T16:18:38Z",
+ "checked": "2026-12-30T16:20:40Z",
  "stars": {
   "desktop": 99,
   "android": 21
  },
  "ping": {
-  "t": 1798644018,
+  "t": 1798647644,
   "real": {
-   "downloads_windows": 6026,
-   "downloads_linux": 1133,
-   "updates_windows": 119,
-   "updates_linux": 59,
-   "downloads_android": 5640,
-   "updates_android": 478
+   "downloads_windows": 6067,
+   "downloads_linux": 1140,
+   "updates_windows": 120,
+   "updates_linux": 60,
+   "downloads_android": 5661,
+   "updates_android": 480
   },
   "newest": {
    "windows": {
     "v": "v0.5.4b",
-    "n": 107
+    "n": 108
    },
    "linux": {
     "v": "v0.5.4b",
-    "n": 33
+    "n": 34
    },
    "android": null
   }
