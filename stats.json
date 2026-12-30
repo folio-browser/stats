@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30T07:44:43Z",
+ "checked": "2026-12-30T07:49:57Z",
  "real": {
   "downloads_windows": 5737,
   "downloads_linux": 1097,
@@ -28,8 +28,8 @@
   "android": null
  },
  "stars": {
-  "desktop": 97,
-  "android": 20
+  "desktop": 98,
+  "android": 21
  },
  "files": {
   "v161.0/Folio-161.0-linux-x86_64.complete.mar": {
