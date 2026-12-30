@@ -9,9 +9,9 @@ timeout 8 bash -c '</dev/tcp/github.com/443' 2>/dev/null || { echo "offline, ski
 git checkout -q -- state.json self.json stats.json
 git pull -q --rebase
 export GH_TOKEN=$(gh auth token) NTFY_TOPIC=$(cat /mnt/ssd/firefox-build/release/.ntfy-topic)
-old=$(python3 -c "import json;s=json.load(open('stats.json'));print(json.dumps([s['raw'],s['real'],s.get('newest'),s.get('stars')]),s['checked'])")
+old=$(python3 -c "import json;s=json.load(open('stats.json'));print(json.dumps([s['raw'],s['real'],s.get('newest'),s.get('stars'),json.load(open('state.json')).get('ping')]),s['checked'])")
 python3 collect.py >/dev/null
-new=$(python3 -c "import json;s=json.load(open('stats.json'));print(json.dumps([s['raw'],s['real'],s.get('newest'),s.get('stars')]))")
+new=$(python3 -c "import json;s=json.load(open('stats.json'));print(json.dumps([s['raw'],s['real'],s.get('newest'),s.get('stars'),json.load(open('state.json')).get('ping')]))")
 age=$(( $(date +%s) - $(date -d "$(echo "$old" | awk '{print $NF}')" +%s) ))
 if [ "${old% *}" != "$new" ] || [ $age -gt 900 ]; then
   git add state.json self.json stats.json

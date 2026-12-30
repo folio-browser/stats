@@ -110,9 +110,12 @@ json.dump(state, open("state.json", "w"), indent=1); json.dump(self_, open("self
 json.dump({"checked": now, "real": real, "raw": tot, "newest": newest, "stars": stars,
            "files": {k: {"id": f["id"], "retired": f["retired"], "kind": f["kind"], "os": f["os"]} for k, f in state["files"].items()}, "self": self_.get("self", {}), "baseline": self_.get("baseline", {}),
            "history": shown, "uploads": state["uploads"][-30:]}, open("stats.json", "w"), indent=1)
-# Phone ping (ntfy) only when a REAL number goes up.
+# Phone ping (ntfy): at most one an hour, with everything new since the last one (2026-12-30: 177 pings in 12 h, the free limit is 250 a
+# day and is shared with reply-ping). Remembered in state["ping"] only once it was really sent, so a refused ping is tried again.
 topic = os.environ.get("NTFY_TOPIC")
-if topic and prev:
+last = state.get("ping") or ({"t": 0, "real": prev, "newest": prev_new} if prev else None)
+if topic and last and time.time() - last["t"] >= 3600:
+    prev, prev_new = last["real"], last["newest"]
     up = {k: real[k] - prev.get(k, 0) for k in real if k.startswith("downloads") and real[k] > prev.get(k, 0)}
     for o, x in newest.items():     # a new release starts from 0
         was = (prev_new or {}).get(o)
@@ -124,8 +127,12 @@ if topic and prev:
         lines = [f"+{n} {names[k]}{'s' if n > 1 and 'download' in k else ''}" for k, n in up.items()]
         body = "\n".join(lines) + f"\nTotal: {real['downloads_windows'] + real['downloads_linux'] + real['downloads_android']} downloads, " \
                f"{sum(x['n'] for x in newest.values() if x)} updated to the newest version"
+        fresh = sum(n for k, n in up.items() if k.startswith("downloads"))
         req = urllib.request.Request("https://ntfy.sh/" + topic, data=body.encode(), method="POST",
-                                     headers={"Title": "Folio: someone new!", "Tags": "tada", "Click": "https://folio-browser.github.io/stats/"})
-        try: urllib.request.urlopen(req, timeout=20)
+                                     headers={"Title": f"Folio: +{fresh} download{'s' if fresh != 1 else ''}" if fresh else "Folio: someone updated", "Tags": "tada", "Click": "https://folio-browser.github.io/stats/"})
+        try:
+            urllib.request.urlopen(req, timeout=20)
+            state["ping"] = {"t": int(time.time()), "real": real, "newest": newest}
+            json.dump(state, open("state.json", "w"), indent=1)
         except Exception as e: print("ping not sent:", e, file=sys.stderr)  # a failed ping must never stop the counting
 print(json.dumps({**real, "newest": newest}))
