@@ -129,7 +129,7 @@ if topic and last and time.time() - last["t"] >= 3600:
                f"{sum(x['n'] for x in newest.values() if x)} updated to the newest version"
         fresh = sum(n for k, n in up.items() if k.startswith("downloads"))
         req = urllib.request.Request("https://ntfy.sh/" + topic, data=body.encode(), method="POST",
-                                     headers={"Title": f"Folio: +{fresh} download{'s' if fresh != 1 else ''}" if fresh else "Folio: someone updated", "Tags": "tada", "Click": "https://folio-browser.github.io/stats/"})
+                                     headers={"Title": f"Folio: +{fresh} download{'s' if fresh != 1 else ''}" if fresh else "Folio: someone updated", "Tags": "tada", "Priority": "4", "Click": "https://folio-browser.github.io/stats/"})
         try:
             urllib.request.urlopen(req, timeout=20)
             state["ping"] = {"t": int(time.time()), "real": real, "newest": newest}
