@@ -36,6 +36,14 @@ def newest_updates(rels, mine):
         own = mine.get("own_installs", {}).get(o, 0) + mine.get("self_newest", {}).get(r["tag_name"], {}).get(o, 0)
         out[o] = {"v": r["tag_name"], "n": max(0, sum(files) - own)} if files else None
     return out
+def stars_now(before):
+    """GitHub stars per repo (2026-12-30). If GitHub does not answer, keep the last known number: stars must never stop the counting."""
+    out = {}
+    for repo in REPOS:
+        k = repo.split("/")[1]
+        try: out[k] = get(f"https://api.github.com/repos/{repo}")["stargazers_count"]
+        except Exception as e: out[k] = before.get(k); print("stars not read:", k, e, file=sys.stderr)
+    return out
 state = json.load(open("state.json")) if os.path.exists("state.json") else {"files": {}, "history": [], "uploads": []}
 self_ = json.load(open("self.json"))
 times = self_.setdefault("self_history", [])
@@ -97,8 +105,9 @@ for h in reversed(state["history"]):
     later = h["real"] = {k: min(v, later.get(k, v)) for k, v in real_of(h["raw"], self_at(h["t"])).items()}
 shown = [h for i, h in enumerate(state["history"]) if not i or h["real"] != state["history"][i - 1]["real"] or h.get("newest") != state["history"][i - 1].get("newest")]
 state["checked"] = now
+stars = state["stars"] = stars_now(state.get("stars", {}))
 json.dump(state, open("state.json", "w"), indent=1); json.dump(self_, open("self.json", "w"), indent=1)
-json.dump({"checked": now, "real": real, "raw": tot, "newest": newest,
+json.dump({"checked": now, "real": real, "raw": tot, "newest": newest, "stars": stars,
            "files": {k: {"id": f["id"], "retired": f["retired"], "kind": f["kind"], "os": f["os"]} for k, f in state["files"].items()}, "self": self_.get("self", {}), "baseline": self_.get("baseline", {}),
            "history": shown, "uploads": state["uploads"][-30:]}, open("stats.json", "w"), indent=1)
 # Phone ping (ntfy) only when a REAL number goes up.
