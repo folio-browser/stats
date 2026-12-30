@@ -113,7 +113,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
     </article>
     <article class="stat glass rise">
       <div class="glow" style="--c: #5fd38d"></div>
-      <h2>Using it</h2>
+      <h2>Updated to the newest version</h2>
       <div class="big" data-count="up">0</div>
       <div class="plat" id="up-plat"></div>
     </article>
@@ -125,7 +125,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
       <div class="seg" role="group" aria-label="Show">
         <span class="pill"></span>
         <button aria-pressed="true" data-kind="downloads">Downloads</button>
-        <button aria-pressed="false" data-kind="updates">Using it</button>
+        <button aria-pressed="false" data-kind="updates">Updated</button>
       </div>
     </div>
     <div class="keys"><span style="--c: var(--win)">Windows</span><span style="--c: var(--lin)">Linux</span><span style="--c: var(--and)" id="key-and">Android</span></div>
@@ -161,9 +161,13 @@ function countUp(el, to) {
 const chip = (os, n) => `<span class="chip">${ICON[os]}${{ windows: "Windows", linux: "Linux", android: "Android" }[os]} <b>${n}</b></span>`;
 
 let S = null, kind = "downloads";
+const got = (h, os) => h.newest && h.newest[os] ? h.newest[os].n : 0; // copies that updated to that day's newest release
 function draw() {
   const el = $("chart"), hist = S.history;
-  const pts = hist.map(h => ({ t: +new Date(h.t), w: h.real[kind + "_windows"], l: h.real[kind + "_linux"], a: h.real[kind + "_android"] || 0 }));
+  const pts = kind === "downloads" ? hist.map(h => ({ t: +new Date(h.t), w: h.real.downloads_windows, l: h.real.downloads_linux, a: h.real.downloads_android || 0 }))
+    : hist.filter(h => h.newest).map(h => ({ t: +new Date(h.t), w: got(h, "windows"), l: got(h, "linux"), a: got(h, "android") }));
+  const android = kind === "downloads" || !!(S.newest && S.newest.android);
+  $("key-and").hidden = !android;
   const now = Date.now();
   if (!pts.length) { el.innerHTML = ""; return; }
   const W = Math.max(300, Math.round(el.clientWidth || 900)), H = W < 600 ? 190 : 250, L = 30, R = 10, T = 14, B = 28;
@@ -171,17 +175,17 @@ function draw() {
   const top = Math.max(2, ...pts.map(p => Math.max(p.w, p.l, p.a))) ;
   const nice = top <= 5 ? top : Math.ceil(top / 5) * 5, step = nice <= 5 ? 1 : nice / 5;
   const x = t => L + (W - L - R) * (t - t0) / (t1 - t0), y = v => T + (H - T - B) * (1 - v / nice);
-  const line = k => { let d = `M${x(t0).toFixed(1)} ${y(pts[0][k]).toFixed(1)}`; for (const p of pts) d += ` H${x(p.t).toFixed(1)} V${y(p[k]).toFixed(1)}`; return d + ` H${x(t1).toFixed(1)}`; };
-  const area = k => line(k) + ` V${y(0)} H${x(t0)} Z`;
+  const line = k => { let d = `M${x(pts[0].t).toFixed(1)} ${y(pts[0][k]).toFixed(1)}`; for (const p of pts) d += ` H${x(p.t).toFixed(1)} V${y(p[k]).toFixed(1)}`; return d + ` H${x(t1).toFixed(1)}`; };
+  const area = k => line(k) + ` V${y(0)} H${x(pts[0].t)} Z`;
   let grid = "";
   for (let v = 0; v <= nice; v += step) grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.06)"/><text class="ax" x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
   const ticks = (W < 600 ? [t0, t1] : [t0, (t0 + t1) / 2, t1]).map((t, i) => `<text class="ax" x="${x(t)}" y="${H - 6}" text-anchor="${(W < 600 ? ["start", "end"] : ["start", "middle", "end"])[i]}">${i === (W < 600 ? 1 : 2) ? "Now" : new Date(t).toLocaleDateString([], { month: "short", day: "numeric" })}</text>`).join("");
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${kind} over time, Windows, Linux and Android">
     <defs>${["win", "lin", "and"].map(c => `<linearGradient id="g-${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--${c})" stop-opacity=".28"/><stop offset="1" stop-color="var(--${c})" stop-opacity="0"/></linearGradient>`).join("")}</defs>
     ${grid}${ticks}
-    ${kind === "downloads" ? `<path class="fade" d="${area("a")}" fill="url(#g-and)"/>` : ""}<path class="fade" d="${area("l")}" fill="url(#g-lin)"/><path class="fade" d="${area("w")}" fill="url(#g-win)"/>
+    ${android ? `<path class="fade" d="${area("a")}" fill="url(#g-and)"/>` : ""}<path class="fade" d="${area("l")}" fill="url(#g-lin)"/><path class="fade" d="${area("w")}" fill="url(#g-win)"/>
     <path class="draw" d="${line("l")}" fill="none" stroke="var(--lin)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-    ${kind === "downloads" ? `<path class="draw" d="${line("a")}" fill="none" stroke="var(--and)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : ""}
+    ${android ? `<path class="draw" d="${line("a")}" fill="none" stroke="var(--and)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>` : ""}
     <path class="draw" d="${line("w")}" fill="none" stroke="var(--win)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
     <line id="cx" y1="${T}" y2="${H - B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4" opacity="0"/>
     <circle id="dw" r="5" fill="var(--win)" stroke="#16171f" stroke-width="2" opacity="0"/><circle id="dlx" r="5" fill="var(--lin)" stroke="#16171f" stroke-width="2" opacity="0"/><circle id="dax" r="5" fill="var(--and)" stroke="#16171f" stroke-width="2" opacity="0"/>
@@ -191,10 +195,10 @@ function draw() {
   const show = e => {
     const r = svg.getBoundingClientRect(), sx = Math.max(L, Math.min(W - R, (e.clientX - r.left) * W / r.width));
     const tt = t0 + (sx - L) / (W - L - R) * (t1 - t0); let p = null; for (const q of pts) if (q.t <= tt) p = q;
-    const v = p || { w: pts[0].w, l: pts[0].l, a: pts[0].a, t: t0 };
+    const v = p || { w: "–", l: "–", a: "–" };
     cx.setAttribute("x1", sx); cx.setAttribute("x2", sx); cx.setAttribute("opacity", 1);
-    for (const [c, k] of [[dw, "w"], [dl, "l"], ...(kind === "downloads" ? [[da, "a"]] : [])]) { c.setAttribute("cx", sx); c.setAttribute("cy", y(v[k])); c.setAttribute("opacity", 1); }
-    tip.innerHTML = `<div class="t">${p ? when(p.t) : "Before tracking"}</div>${ICON.windows.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px;margin-right:6px"')}Windows <b>${v.w}</b><br>${ICON.linux.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px;margin-right:6px"')}Linux <b>${v.l}</b>${kind === "downloads" ? "<br>" + ICON.android.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px;margin-right:6px"') + "Android <b>" + v.a + "</b>" : ""}`;
+    for (const [c, k] of [[dw, "w"], [dl, "l"], ...(android ? [[da, "a"]] : [])]) { c.setAttribute("cx", sx); c.setAttribute("cy", p ? y(v[k]) : 0); c.setAttribute("opacity", p ? 1 : 0); }
+    tip.innerHTML = `<div class="t">${p ? when(p.t) : "Before tracking"}</div>${ICON.windows.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px;margin-right:6px"')}Windows <b>${v.w}</b><br>${ICON.linux.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px;margin-right:6px"')}Linux <b>${v.l}</b>${android ? "<br>" + ICON.android.replace("<svg", '<svg width="12" height="12" style="vertical-align:-1px;margin-right:6px"') + "Android <b>" + v.a + "</b>" : ""}`;
     tip.style.left = Math.min(innerWidth - 170, e.clientX + 14) + "px"; tip.style.top = Math.max(8, e.clientY - 84) + "px"; tip.classList.add("on");
   };
   const hide = () => { tip.classList.remove("on"); [cx, dw, dl, da].forEach(n => n.setAttribute("opacity", 0)); };
@@ -203,8 +207,13 @@ function draw() {
 function feed() {
   const items = [], h = S.history, names = { downloads_windows: ["down", "Downloaded on Windows"], downloads_linux: ["down", "Downloaded on Linux"],
     updates_windows: ["using", "A Windows copy updated"], updates_linux: ["using", "A Linux copy updated"], downloads_android: ["down", "Downloaded on Android"], updates_android: ["using", "An Android copy updated"] };
-  for (let i = 1; i < h.length; i++) for (const k in names) { const n = (h[i].real[k] || 0) - (h[i - 1].real[k] || 0); if (n > 0) items.push({ t: h[i].t, k, n }); }
-  if (h.length) for (const k in names) if ((h[0].real[k] || 0) > 0) items.push({ t: h[0].t, k, n: h[0].real[k], first: true });
+  for (let i = 1; i < h.length; i++) for (const k in names) {
+    const [what, os] = k.split("_"), a = h[i - 1].newest, b = h[i].newest;
+    const n = what === "downloads" ? (h[i].real[k] || 0) - (h[i - 1].real[k] || 0)
+      : a && b && b[os] ? b[os].n - (a[os] && a[os].v === b[os].v ? a[os].n : 0) : 0;
+    if (n > 0) items.push({ t: h[i].t, k, n });
+  }
+  if (h.length) for (const k in names) if (k.startsWith("downloads") && (h[0].real[k] || 0) > 0) items.push({ t: h[0].t, k, n: h[0].real[k], first: true });
   items.sort((a, b) => new Date(b.t) - new Date(a.t));
   $("feed").innerHTML = items.slice(0, 12).map(it => {
     const [ic, label] = names[it.k], os = it.k.split("_")[1];
@@ -222,11 +231,11 @@ let lastKey = "";
 function apply(s) {
   S = s; const r = s.real;
   $("checked").textContent = "Updated " + ago(s.checked);
-  const key = JSON.stringify(r) + s.history.length; if (key === lastKey) return; lastKey = key;
+  const N = s.newest || {}, key = JSON.stringify([r, N]) + s.history.length; if (key === lastKey) return; lastKey = key;
   countUp(document.querySelector('[data-count="dl"]'), r.downloads_windows + r.downloads_linux + (r.downloads_android || 0));
-  countUp(document.querySelector('[data-count="up"]'), r.updates_windows + r.updates_linux + (r.updates_android || 0));
+  countUp(document.querySelector('[data-count="up"]'), ["windows", "linux", "android"].reduce((sum, os) => sum + (N[os] ? N[os].n : 0), 0));
   $("dl-plat").innerHTML = chip("windows", r.downloads_windows) + chip("linux", r.downloads_linux) + chip("android", r.downloads_android || 0);
-  $("up-plat").innerHTML = chip("windows", r.updates_windows) + chip("linux", r.updates_linux) + chip("android", r.updates_android || 0);
+  $("up-plat").innerHTML = ["windows", "linux", "android"].map(os => chip(os, N[os] ? N[os].n : "–")).join("");
   placePill(); draw(); feed();
 }
 const load = first => fetch((first ? "stats.json?" : LIVE) + Date.now(), { cache: "no-store", headers: first ? {} : { Accept: "application/vnd.github.raw+json" } }).then(r => r.json()).then(apply)
