@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T12:35:13Z",
+ "checked": "2026-12-31T12:36:14Z",
  "real": {
   "downloads_windows": 6635,
   "downloads_linux": 1239,
@@ -28,7 +28,7 @@
   "android": null
  },
  "stars": {
-  "desktop": 106,
+  "desktop": 107,
   "android": 22
  },
  "files": {
