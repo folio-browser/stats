@@ -261,7 +261,7 @@
   },
   "v0.5.4b/Folio-Setup.exe": {
    "id": 923935506,
-   "count": 6474,
+   "count": 6478,
    "retired": 0,
    "kind": "downloads",
    "os": "windows"
@@ -28623,6 +28623,36 @@
     "updates_windows": 122,
     "updates_linux": 63
    }
+  },
+  {
+   "t": "2026-12-31T11:34:54Z",
+   "raw": {
+    "downloads_windows": 6611,
+    "downloads_linux": 1259,
+    "updates_windows": 126,
+    "updates_linux": 74,
+    "downloads_android": 6025,
+    "updates_android": 510
+   },
+   "newest": {
+    "windows": {
+     "v": "v0.5.4b",
+     "n": 110
+    },
+    "linux": {
+     "v": "v0.5.4b",
+     "n": 37
+    },
+    "android": null
+   },
+   "real": {
+    "downloads_android": 6024,
+    "updates_android": 510,
+    "downloads_windows": 6595,
+    "downloads_linux": 1237,
+    "updates_windows": 122,
+    "updates_linux": 63
+   }
   }
  ],
  "uploads": [
@@ -28691,20 +28721,20 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-31T11:31:36Z",
+ "checked": "2026-12-31T11:34:54Z",
  "stars": {
   "desktop": 106,
   "android": 22
  },
  "ping": {
-  "t": 1798713240,
+  "t": 1798716901,
   "real": {
-   "downloads_windows": 6548,
-   "downloads_linux": 1234,
+   "downloads_windows": 6595,
+   "downloads_linux": 1237,
    "updates_windows": 122,
    "updates_linux": 63,
-   "downloads_android": 5997,
-   "updates_android": 508
+   "downloads_android": 6024,
+   "updates_android": 510
   },
   "newest": {
    "windows": {
