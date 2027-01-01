@@ -30,7 +30,7 @@
   },
   "android/v0.1b/Folio-android.apk": {
    "id": 896640677,
-   "count": 19,
+   "count": 20,
    "retired": 0,
    "kind": "downloads",
    "os": "android"
@@ -212,14 +212,14 @@
   },
   "android/v0.3b/Folio-android-update.apk": {
    "id": 922731719,
-   "count": 547,
+   "count": 554,
    "retired": 0,
    "kind": "updates",
    "os": "android"
   },
   "android/v0.3b/Folio-android.apk": {
    "id": 922731713,
-   "count": 6316,
+   "count": 6403,
    "retired": 0,
    "kind": "downloads",
    "os": "android"
@@ -261,14 +261,14 @@
   },
   "v0.5.4b/Folio-Setup.exe": {
    "id": 923935506,
-   "count": 6852,
+   "count": 6928,
    "retired": 0,
    "kind": "downloads",
    "os": "windows"
   },
   "v0.5.4b/Folio-linux-x86_64.tar.xz": {
    "id": 928698123,
-   "count": 1203,
+   "count": 1208,
    "retired": 0,
    "kind": "downloads",
    "os": "linux"
@@ -29073,6 +29073,36 @@
     "updates_windows": 123,
     "updates_linux": 64
    }
+  },
+  {
+   "t": "2027-01-01T04:05:12Z",
+   "raw": {
+    "downloads_windows": 7061,
+    "downloads_linux": 1306,
+    "updates_windows": 127,
+    "updates_linux": 75,
+    "downloads_android": 6435,
+    "updates_android": 554
+   },
+   "newest": {
+    "windows": {
+     "v": "v0.5.4b",
+     "n": 112
+    },
+    "linux": {
+     "v": "v0.5.4b",
+     "n": 39
+    },
+    "android": null
+   },
+   "real": {
+    "downloads_android": 6434,
+    "updates_android": 554,
+    "downloads_windows": 7045,
+    "downloads_linux": 1284,
+    "updates_windows": 123,
+    "updates_linux": 64
+   }
   }
  ],
  "uploads": [
@@ -29141,20 +29171,20 @@
    "file": "v161.0/Folio-Setup.exe"
   }
  ],
- "checked": "2026-12-31T23:40:35Z",
+ "checked": "2027-01-01T04:05:12Z",
  "stars": {
   "desktop": 112,
   "android": 23
  },
  "ping": {
-  "t": 1798760436,
+  "t": 1798776313,
   "real": {
-   "downloads_windows": 6969,
-   "downloads_linux": 1279,
+   "downloads_windows": 7045,
+   "downloads_linux": 1284,
    "updates_windows": 123,
    "updates_linux": 64,
-   "downloads_android": 6346,
-   "updates_android": 547
+   "downloads_android": 6434,
+   "updates_android": 554
   },
   "newest": {
    "windows": {
